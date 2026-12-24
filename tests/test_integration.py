@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -110,3 +112,17 @@ def test_telemetry_covers_exactly_the_measured_iterations(backend, tmp_path: Pat
     assert result.time_series_summary["process_cpu_mean_percent"] > 60
     if result.perf["available"] and "cycles" in result.perf["counters"]:
         assert result.perf["counters"]["page-faults"]["value"] is not None
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not Path("/proc/stat").is_file(), reason="needs Linux")
+@pytest.mark.parametrize("backend", ["torch", "onnx"])
+def test_one_thread_means_one_core(backend, tmp_path: Path) -> None:
+    subprocess.run(
+        [sys.executable, "-m", "tensortrace.cli", "run", "--backend", backend, "--iters", "20",
+         "--threads", "1", "--out", str(tmp_path)],
+        check=True, stdout=subprocess.DEVNULL,
+    )
+    result = json.loads(next(tmp_path.glob("run-*.json")).read_text())
+    assert result["time_series_summary"]["process_cpu_mean_percent"] < 115
+    assert result["warnings"] == []

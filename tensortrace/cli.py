@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -79,6 +80,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
         seed=args.seed,
         bf16=args.bf16,
     )
+    # On Arm, PyTorch's kernels ignore torch.set_num_threads and read this when they load.
+    os.environ["OMP_NUM_THREADS"] = str(base.effective_threads())
     backends = list(DEFAULT_BACKENDS) if args.backend == "both" else [args.backend]
     for backend in backends:
         config = replace(base, backend=backend)

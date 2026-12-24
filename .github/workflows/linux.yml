@@ -40,8 +40,6 @@ jobs:
         run: |
           curl -sSfL https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-320.tgz | tar -xz -C /tmp
           python scripts/bf16_accuracy.py /tmp/imagenette2-320/val --out out/bf16_accuracy.json
-      - name: Why PyTorch's BERT barely gets faster with more threads
-        run: python scripts/onednn_time.py --out out/onednn_bert.json
       - name: Raw captures for the test fixtures
         if: always()
         run: |

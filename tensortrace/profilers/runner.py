@@ -157,4 +157,11 @@ def profile_run(config: RunConfig) -> RunResult:
     result.time_series = window.samples
     result.time_series_summary = summarize_samples(window.samples)
     result.perf = window.perf.result.to_dict()
+    busy = (result.time_series_summary.get("process_cpu_mean_percent") or 0) / 100
+    threads = config.effective_threads()
+    if busy > 1.2 * threads:
+        result.warnings.append(
+            f"the process kept {busy:.1f} cores busy with {threads} threads requested; "
+            "set OMP_NUM_THREADS before Python starts"
+        )
     return result

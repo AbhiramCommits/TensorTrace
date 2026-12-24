@@ -42,6 +42,15 @@ _TOTAL_FIELDS: tuple[str, ...] = (
     "softirq",
     "steal",
 )
+# ARM kernels give numbers instead of a model name.
+_ARM_PARTS: dict[tuple[str | None, str | None], str] = {
+    ("0x41", "0xd0c"): "Arm Neoverse-N1",
+    ("0x41", "0xd40"): "Arm Neoverse-V1",
+    ("0x41", "0xd49"): "Arm Neoverse-N2",
+    ("0x41", "0xd4f"): "Arm Neoverse-V2",
+    ("0x41", "0xd84"): "Arm Neoverse-V3",
+    ("0x41", "0xd8e"): "Arm Neoverse-N3",
+}
 _CPU_LABEL = re.compile(r"^cpu\d+$")
 
 _STATUS_KEYS: dict[str, str] = {
@@ -225,6 +234,9 @@ def procfs_available() -> bool:
 def cpu_model() -> str:
     """Return the host CPU model, using procfs first and platform fallbacks next."""
     info = read_cpuinfo()
+    part = (info.get("CPU implementer"), info.get("CPU part"))
+    if part in _ARM_PARTS:
+        return _ARM_PARTS[part]
     for key in ("model name", "Model", "cpu model", "Hardware"):
         value = info.get(key)
         if value:

@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-DEFAULT_MODELS: tuple[str, ...] = ("resnet18", "mlp")
+DEFAULT_MODELS: tuple[str, ...] = ("resnet18", "mlp", "resnet50", "bert-base")
 DEFAULT_BACKENDS: tuple[str, ...] = ("torch", "onnx")
 
 
@@ -45,6 +45,8 @@ class RunConfig:
         """Return the concrete thread count used for the workload."""
         if self.threads > 0:
             return self.threads
+        if hasattr(os, "sched_getaffinity"):
+            return len(os.sched_getaffinity(0))
         return os.cpu_count() or 1
 
     def to_dict(self) -> dict[str, Any]:

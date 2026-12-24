@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
+import threading
+import time
+
+import pytest
+
 import tensortrace.system.perf as perf_module
 from tensortrace.system.perf import (
     PerfResult,
+    PerfWindow,
     parse_perf_stat_csv,
     perf_available,
     perf_unavailable_reason,
-    run_perf_stat,
 )
 
 
@@ -56,13 +61,61 @@ def test_perf_result_to_dict_shape() -> None:
     assert payload["command"] == ["perf", "stat"]
 
 
-def test_run_perf_stat_returns_unavailable_without_perf(monkeypatch) -> None:
+def test_window_without_perf_reports_the_reason(monkeypatch) -> None:
     monkeypatch.setattr(perf_module, "perf_available", lambda: False)
     monkeypatch.setattr(perf_module, "perf_unavailable_reason", lambda: "no perf here")
-    result = run_perf_stat(["true"])
+    window = PerfWindow()
+    window.attach()
+    window.start()
+    window.stop()
+    result = window.close()
     assert result.available is False
     assert result.reason == "no perf here"
     assert result.counters == {}
+
+
+def test_parse_output_of_perf_7(fixtures_dir) -> None:
+    counters = parse_perf_stat_csv((fixtures_dir / "perf_stat_neoverse_n2.csv").read_text())
+    assert counters["cycles"] == (225262423.0, "", 100.0)
+    assert counters["task-clock"] == (66.66, "msec", 100.0)
+    assert counters["LLC-load-misses"] == (None, "<not supported>", None)
+    assert len(counters) == 8
+
+
+def test_event_modifiers_are_dropped() -> None:
+    """With perf_event_paranoid=2 perf counts user space only and says so in the name."""
+    counters = parse_perf_stat_csv(
+        "12,,cycles:u,100,100.00,,\n<not counted>,,instructions:uP,0,0,,"
+    )
+    assert counters == {
+        "cycles": (12.0, "", 100.0),
+        "instructions": (None, "<not counted>", None),
+    }
+
+
+@pytest.mark.skipif(not perf_available(), reason="needs perf")
+def test_window_counts_only_what_runs_inside() -> None:
+    """Work before start and after stop is not counted, work in other threads is."""
+
+    def spin(seconds: float) -> None:
+        end = time.thread_time() + seconds
+        while time.thread_time() < end:
+            pass
+
+    window = PerfWindow(events=("task-clock",))
+    window.attach()
+    assert window.result.reason == "not started"
+    spin(0.5)
+    window.start()
+    spin(0.2)
+    thread = threading.Thread(target=spin, args=(0.2,))
+    thread.start()
+    thread.join()
+    window.stop()
+    spin(0.5)
+    result = window.close()
+    assert result.available, result.reason
+    assert result.counters["task-clock"][0] == pytest.approx(400, rel=0.15)
 
 
 def test_perf_available_is_boolean_on_this_host() -> None:

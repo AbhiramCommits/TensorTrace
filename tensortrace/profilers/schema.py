@@ -123,8 +123,8 @@ class RunResult:
         return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
-def latency_stats(values_ms: list[float]) -> dict[str, Any]:
-    """Compute mean, median, p95, standard deviation, and throughput."""
+def latency_stats(values_ms: list[float], batch_size: int = 1) -> dict[str, Any]:
+    """Compute mean, median, p95, standard deviation, and inputs per second."""
     if not values_ms:
         return {
             "count": 0,
@@ -147,7 +147,7 @@ def latency_stats(values_ms: list[float]) -> dict[str, Any]:
         "stddev_ms": round(statistics.pstdev(ordered), 6) if len(ordered) > 1 else 0.0,
         "min_ms": round(ordered[0], 6),
         "max_ms": round(ordered[-1], 6),
-        "throughput_ips": round(1000.0 / mean, 6) if mean > 0 else 0.0,
+        "throughput_ips": round(1000.0 * batch_size / mean, 6) if mean > 0 else 0.0,
     }
 
 

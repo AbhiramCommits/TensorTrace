@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-import tensortrace.profilers.runner as runner_module
+import tensortrace.system.perf as perf_module
 from tensortrace.config import RunConfig
 from tensortrace.profilers.runner import profile_run
 from tensortrace.report.render import render_report
@@ -70,9 +70,9 @@ def test_profile_run_real_tiny_model(tmp_path: Path) -> None:
 def test_pipeline_degrades_gracefully_without_perf(
     monkeypatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setattr(runner_module, "perf_available", lambda: False)
+    monkeypatch.setattr(perf_module, "perf_available", lambda: False)
     monkeypatch.setattr(
-        runner_module, "perf_unavailable_reason", lambda: "test: perf disabled"
+        perf_module, "perf_unavailable_reason", lambda: "test: perf disabled"
     )
     config = RunConfig(
         model="mlp",
@@ -96,3 +96,17 @@ def test_pipeline_degrades_gracefully_without_perf(
     assert "PERF_UNAVAILABLE" in markdown
     assert "PERF_UNAVAILABLE" in html
     assert "unavailable" in html
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("backend", ["torch", "onnx"])
+def test_telemetry_covers_exactly_the_measured_iterations(backend, tmp_path: Path) -> None:
+    config = RunConfig(model="resnet18", backend=backend, iterations=8, threads=2,
+                       output_dir=tmp_path)
+    result = profile_run(config)
+    measured = sum(result.iteration_latencies_ms) / 1000
+    assert result.snapshot["window_seconds"] == pytest.approx(measured, rel=0.25, abs=0.05)
+    # The samples are of the process that runs the model.
+    assert result.time_series_summary["process_cpu_mean_percent"] > 60
+    if result.perf["available"] and "cycles" in result.perf["counters"]:
+        assert result.perf["counters"]["page-faults"]["value"] is not None

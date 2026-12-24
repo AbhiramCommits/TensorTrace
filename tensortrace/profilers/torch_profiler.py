@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from collections import defaultdict
+from contextlib import AbstractContextManager, nullcontext
 from typing import Any
 
 import torch
@@ -59,11 +60,11 @@ def extract_operators(profile: torch.profiler.profile, limit: int = 50) -> list[
     return rows[:limit]
 
 
-def profile_torch(config: RunConfig) -> RunResult:
+def profile_torch(config: RunConfig, window: AbstractContextManager | None = None) -> RunResult:
     """Run a PyTorch model with per-leaf-module hooks and a torch profiler pass."""
     threads = configure_torch_threads(config)
     model, input_shape = build_torch_model(config.model, config.seed)
-    tensor = make_input(input_shape, config.batch_size, config.seed)
+    tensor = make_input(config.model, config.batch_size, config.seed)
     warnings: list[str] = []
 
     leaf_modules = {
@@ -96,28 +97,23 @@ def profile_torch(config: RunConfig) -> RunResult:
         module.register_forward_pre_hook(pre_hook) for module in leaf_modules.values()
     ] + [module.register_forward_hook(post_hook) for module in leaf_modules.values()]
 
-    aggregate: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])
     latencies: list[float] = []
     try:
         with torch.inference_mode():
             for _ in range(config.warmup):
                 model(tensor)
-            for _ in range(config.iterations):
-                current.clear()
-                started = time.perf_counter_ns()
-                model(tensor)
-                latencies.append((time.perf_counter_ns() - started) / 1_000_000.0)
-                for name, (elapsed, calls, output_bytes, byte_calls) in current.items():
-                    aggregate[name][0] += elapsed
-                    aggregate[name][1] += calls
-                    aggregate[name][2] += output_bytes
-                    aggregate[name][3] += byte_calls
+            current.clear()
+            with window or nullcontext():
+                for _ in range(config.iterations):
+                    started = time.perf_counter_ns()
+                    model(tensor)
+                    latencies.append((time.perf_counter_ns() - started) / 1_000_000.0)
     finally:
         for handle in handles:
             handle.remove()
 
     layers: list[LayerTiming] = []
-    for name, (elapsed, calls, output_bytes, byte_calls) in aggregate.items():
+    for name, (elapsed, calls, output_bytes, byte_calls) in current.items():
         module_type = type(leaf_modules[name]).__name__
         layers.append(
             LayerTiming(
@@ -148,7 +144,7 @@ def profile_torch(config: RunConfig) -> RunResult:
     except Exception as exc:  # torch.profiler can fail on exotic builds
         warnings.append(f"torch.profiler operator pass failed: {exc}")
 
-    latency = latency_stats(latencies)
+    latency = latency_stats(latencies, config.batch_size)
     return RunResult(
         run_id="",
         backend="torch",

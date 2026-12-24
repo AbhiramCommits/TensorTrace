@@ -1,0 +1,48 @@
+name: Linux measurements
+
+# GitHub's ARM machines give access to the CPU's performance counters, the x86 ones do not.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tensortrace/**", "scripts/**", ".github/workflows/linux.yml"]
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1 torchvision==0.29.1
+          pip install -r requirements.txt -e .
+          sudo apt-get install -yq linux-tools-common "linux-tools-$(uname -r)"
+          sudo sysctl -w kernel.perf_event_paranoid=1
+      - run: tensortrace sysinfo | tee sysinfo.json
+      - run: pytest -q
+      - name: Profile
+        run: |
+          mkdir -p out
+          tensortrace run --backend both --model resnet50 --iters 30 --warmup 5 --out out
+          tensortrace run --backend both --model bert-base --iters 30 --warmup 5 --out out
+          for f in out/run-*.json; do tensortrace report "$f"; done
+      - name: Validate
+        run: python scripts/validate.py --out out/validation.json
+      - name: Try settings
+        run: python scripts/tune.py --out out/tuning.json
+      - name: Raw captures for the test fixtures
+        if: always()
+        run: |
+          mkdir -p out/raw
+          for f in stat self/status meminfo cpuinfo; do cat /proc/$f > "out/raw/$(basename $f)"; done
+          (cd /sys/devices/system && tar -chf - node/node*/{cpulist,meminfo,distance} cpu/cpu*/cache/index*/{level,type,size,shared_cpu_list,coherency_line_size}) > out/raw/sysfs.tar
+          perf stat -x, -e cycles,instructions,cache-references,cache-misses,page-faults,context-switches -- true 2> out/raw/perf_stat.csv
+          cp sysinfo.json out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-measurements
+          path: out/

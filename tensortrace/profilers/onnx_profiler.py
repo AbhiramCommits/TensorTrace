@@ -7,10 +7,10 @@ import time
 import warnings
 from bisect import bisect_right
 from collections import defaultdict
+from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import onnxruntime as ort
 import torch
 
@@ -208,7 +208,7 @@ def export_onnx(
     model, input_shape = build_torch_model(config.model, config.seed)
     cache_hit = target.exists()
     if not cache_hit:
-        tensor = make_input(input_shape, config.batch_size, config.seed)
+        tensor = make_input(config.model, config.batch_size, config.seed)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", DeprecationWarning)
             torch.onnx.export(
@@ -228,13 +228,16 @@ def export_onnx(
     }
 
 
-def profile_onnx(config: RunConfig, cache_dir: Path = Path(".onnx-cache")) -> RunResult:
+def profile_onnx(
+    config: RunConfig,
+    cache_dir: Path = Path(".onnx-cache"),
+    window: AbstractContextManager | None = None,
+) -> RunResult:
     """Export and profile an ONNX Runtime inference session."""
     threads = configure_torch_threads(config)
     model_path, export_meta = export_onnx(config, cache_dir=cache_dir)
-    model, input_shape = build_torch_model(config.model, config.seed)
-    tensor = make_input(input_shape, config.batch_size, config.seed)
-    array = tensor.detach().cpu().numpy().astype(np.float32)
+    tensor = make_input(config.model, config.batch_size, config.seed)
+    array = tensor.numpy()
 
     options = ort.SessionOptions()
     options.intra_op_num_threads = threads
@@ -252,10 +255,11 @@ def profile_onnx(config: RunConfig, cache_dir: Path = Path(".onnx-cache")) -> Ru
         session.run(None, {input_name: array})
     latencies: list[float] = []
 
-    for _ in range(config.iterations):
-        started = time.perf_counter_ns()
-        session.run(None, {input_name: array})
-        latencies.append((time.perf_counter_ns() - started) / 1_000_000.0)
+    with window or nullcontext():
+        for _ in range(config.iterations):
+            started = time.perf_counter_ns()
+            session.run(None, {input_name: array})
+            latencies.append((time.perf_counter_ns() - started) / 1_000_000.0)
 
     rows: list[dict[str, Any]] = []
     try:
@@ -282,7 +286,7 @@ def profile_onnx(config: RunConfig, cache_dir: Path = Path(".onnx-cache")) -> Ru
         layers=layers,
         op_types=op_types,
         iteration_latencies_ms=[round(value, 6) for value in latencies],
-        latency=latency_stats(latencies),
+        latency=latency_stats(latencies, config.batch_size),
         warnings=warnings_list,
         extra={
             **export_meta,
@@ -290,7 +294,7 @@ def profile_onnx(config: RunConfig, cache_dir: Path = Path(".onnx-cache")) -> Ru
             "provider": "CPUExecutionProvider",
             "graph_optimization_level": "ORT_ENABLE_ALL",
             "thread_count": threads,
-            "model_parameters": model_metadata(model)["parameter_count"],
+            "model_parameters": export_meta["model"]["parameter_count"],
             "profiled_rows": len(rows),
         },
     )

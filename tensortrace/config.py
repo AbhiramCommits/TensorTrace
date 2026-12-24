@@ -7,13 +7,15 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-DEFAULT_MODELS: tuple[str, ...] = ("resnet18", "mlp")
+DEFAULT_MODELS: tuple[str, ...] = ("resnet18", "mlp", "resnet50", "bert-base")
 DEFAULT_BACKENDS: tuple[str, ...] = ("torch", "onnx")
 
 
 @dataclass
 class RunConfig:
     """Everything needed to reproduce a single profiling run.
+
+    ``bf16`` lets PyTorch's matrix kernels round their inputs to bfloat16 on an Arm CPU.
 
     ``threads`` is the requested intra-op thread count. A value of ``0`` means
     "use every logical CPU currently available to the process"; resolve it with
@@ -28,6 +30,7 @@ class RunConfig:
     threads: int = 0
     output_dir: Path = field(default_factory=lambda: Path("reports"))
     seed: int = 42
+    bf16: bool = False
 
     def __post_init__(self) -> None:
         """Normalize paths and validate numeric fields."""
@@ -40,11 +43,15 @@ class RunConfig:
             raise ValueError("warmup must be >= 0")
         if self.threads < 0:
             raise ValueError("threads must be >= 0")
+        if self.bf16 and self.backend != "torch":
+            raise ValueError("bf16 works with the torch backend only")
 
     def effective_threads(self) -> int:
         """Return the concrete thread count used for the workload."""
         if self.threads > 0:
             return self.threads
+        if hasattr(os, "sched_getaffinity"):
+            return len(os.sched_getaffinity(0))
         return os.cpu_count() or 1
 
     def to_dict(self) -> dict[str, Any]:

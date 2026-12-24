@@ -3,10 +3,10 @@
 from tensortrace.system.perf import (
     DEFAULT_EVENTS,
     PerfResult,
+    PerfWindow,
     parse_perf_stat_csv,
     perf_available,
     perf_unavailable_reason,
-    run_perf_stat,
 )
 from tensortrace.system.procfs import (
     SystemSnapshot,
@@ -42,6 +42,6 @@ __all__ = [
     "parse_proc_status",
     "perf_available",
     "perf_unavailable_reason",
-    "run_perf_stat",
+    "PerfWindow",
     "summarize_samples",
 ]

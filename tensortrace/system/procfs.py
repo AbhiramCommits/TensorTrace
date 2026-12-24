@@ -42,6 +42,15 @@ _TOTAL_FIELDS: tuple[str, ...] = (
     "softirq",
     "steal",
 )
+# ARM kernels give numbers instead of a model name.
+_ARM_PARTS: dict[tuple[str | None, str | None], str] = {
+    ("0x41", "0xd0c"): "Arm Neoverse-N1",
+    ("0x41", "0xd40"): "Arm Neoverse-V1",
+    ("0x41", "0xd49"): "Arm Neoverse-N2",
+    ("0x41", "0xd4f"): "Arm Neoverse-V2",
+    ("0x41", "0xd84"): "Arm Neoverse-V3",
+    ("0x41", "0xd8e"): "Arm Neoverse-N3",
+}
 _CPU_LABEL = re.compile(r"^cpu\d+$")
 
 _STATUS_KEYS: dict[str, str] = {
@@ -222,9 +231,18 @@ def procfs_available() -> bool:
     return Path("/proc/stat").is_file() and Path("/proc/self/status").is_file()
 
 
+def cpu_has_bf16(cpuinfo: dict[str, str] | None = None) -> bool:
+    """Return whether an Arm CPU has bfloat16 matrix instructions."""
+    info = read_cpuinfo() if cpuinfo is None else cpuinfo
+    return "bf16" in info.get("Features", "").split()
+
+
 def cpu_model() -> str:
     """Return the host CPU model, using procfs first and platform fallbacks next."""
     info = read_cpuinfo()
+    part = (info.get("CPU implementer"), info.get("CPU part"))
+    if part in _ARM_PARTS:
+        return _ARM_PARTS[part]
     for key in ("model name", "Model", "cpu model", "Hardware"):
         value = info.get(key)
         if value:
@@ -389,6 +407,7 @@ class TelemetrySampler(threading.Thread):
         self._process = process or psutil.Process()
         self._previous_stat: dict[str, dict[str, int]] | None = None
         self._t0 = 0.0
+        self._last = 0.0
 
     def _record(self) -> None:
         """Append one sample to the time series."""
@@ -410,7 +429,14 @@ class TelemetrySampler(threading.Thread):
         except psutil.Error:
             rss_kb = None
             threads = None
-        process_cpu = self._process.cpu_percent(interval=None)
+        process_cpu: float | None = self._process.cpu_percent(interval=None)
+        times = self._process.cpu_times()
+        now = time.perf_counter()
+        if self.samples and now - self._last < self.interval_s / 2:
+            # The kernel counts in 10 ms ticks: one tick in a very short interval,
+            # such as the one before the closing sample, would read as 1000%.
+            cpu_percent = process_cpu = None
+        self._last = now
         self.samples.append(
             {
                 "t_ms": round((time.perf_counter() - self._t0) * 1000.0, 3),
@@ -420,6 +446,7 @@ class TelemetrySampler(threading.Thread):
                 "threads": threads,
                 "cpu_percent": cpu_percent,
                 "process_cpu_percent": process_cpu,
+                "process_cpu_seconds": times.user + times.system,
             }
         )
 
@@ -465,6 +492,13 @@ def summarize_samples(samples: list[dict[str, Any]]) -> dict[str, Any]:
         if sample.get("process_cpu_percent") is not None
     ]
 
+    # Total CPU time over the whole window; averaging the samples would weigh them equally.
+    process_mean = round(sum(process_cpu) / len(process_cpu), 3) if process_cpu else None
+    seconds = [s["process_cpu_seconds"] for s in samples if "process_cpu_seconds" in s]
+    window_ms = samples[-1]["t_ms"] - samples[0]["t_ms"]
+    if len(seconds) > 1 and window_ms > 0:
+        process_mean = round(100_000 * (seconds[-1] - seconds[0]) / window_ms, 3)
+
     def _p95(values: list[float]) -> float | None:
         """Return a nearest-rank 95th percentile or ``None`` for an empty list."""
         if not values:
@@ -482,8 +516,6 @@ def summarize_samples(samples: list[dict[str, Any]]) -> dict[str, Any]:
         "cpu_mean_percent": round(sum(cpu) / len(cpu), 3) if cpu else None,
         "cpu_peak_percent": round(max(cpu), 3) if cpu else None,
         "cpu_p95_percent": _p95(cpu),
-        "process_cpu_mean_percent": round(sum(process_cpu) / len(process_cpu), 3)
-        if process_cpu
-        else None,
+        "process_cpu_mean_percent": process_mean,
         "process_cpu_peak_percent": round(max(process_cpu), 3) if process_cpu else None,
     }

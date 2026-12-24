@@ -1,0 +1,8 @@
+225262423,,cycles,66605544,100.00,,
+785898574,,instructions,66505120,100.00,,
+298700894,,cache-references,66133152,100.00,,
+718044,,cache-misses,66821264,100.00,,
+The LLC-load-misses event is not supported.
+1038,,page-faults,66782552,100.00,,
+0,,context-switches,66617424,100.00,,
+66.66,msec,task-clock,66661976,100.00,,

@@ -1,0 +1,706 @@
+{
+  "system": {
+    "host": {
+      "system": "Linux",
+      "release": "7.0.0-1020-azure",
+      "machine": "aarch64",
+      "python": "3.12.16",
+      "linux": true
+    },
+    "cpu": {
+      "model": "Arm Neoverse-V3",
+      "bf16": true,
+      "logical_cores": 4,
+      "physical_cores": 4,
+      "affinity": {
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mask": "f",
+        "source": "os.sched_getaffinity"
+      },
+      "affinity_numa_nodes": [
+        "node0"
+      ]
+    },
+    "memory": {
+      "total_kb": 16324080
+    },
+    "numa": {
+      "available": true,
+      "reason": null,
+      "nodes": {
+        "node0": {
+          "node_id": 0,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cpu_list": "0-3",
+          "meminfo": {
+            "MemTotal": 16324080,
+            "MemFree": 11243520,
+            "MemUsed": 5080560,
+            "SwapCached": 0,
+            "Active": 1189244,
+            "Inactive": 3059956,
+            "Active(anon)": 714940,
+            "Inactive(anon)": 0,
+            "Active(file)": 474304,
+            "Inactive(file)": 3059956,
+            "Unevictable": 45692,
+            "Mlocked": 42620,
+            "Dirty": 530144,
+            "Writeback": 0,
+            "FilePages": 3591300,
+            "Mapped": 441000,
+            "AnonPages": 703544,
+            "Shmem": 49588,
+            "KernelStack": 4132,
+            "ShadowCallStack": 1040,
+            "PageTables": 7256,
+            "SecPageTables": 0,
+            "NFS_Unstable": 0,
+            "Bounce": 0,
+            "WritebackTmp": 0,
+            "KReclaimable": 167328,
+            "Slab": 255996,
+            "SReclaimable": 167328,
+            "SUnreclaim": 88668,
+            "AnonHugePages": 0,
+            "ShmemHugePages": 0,
+            "ShmemPmdMapped": 0,
+            "FileHugePages": 657408,
+            "FilePmdMapped": 0,
+            "GPUActive": 0,
+            "GPUReclaim": 0,
+            "HugePages_Total": 0,
+            "HugePages_Free": 0,
+            "HugePages_Surp": 0
+          },
+          "distance": [
+            10
+          ]
+        }
+      }
+    },
+    "cache": {
+      "available": true,
+      "reason": null,
+      "caches": [
+        {
+          "cpu": 0,
+          "index": 0,
+          "level": 1,
+          "type": "Data",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "0",
+          "shared_cpus": [
+            0
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 0,
+          "index": 1,
+          "level": 1,
+          "type": "Instruction",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "0",
+          "shared_cpus": [
+            0
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 0,
+          "index": 2,
+          "level": 2,
+          "type": "Unified",
+          "size_text": "3072K",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "shared_cpu_list": "0",
+          "shared_cpus": [
+            0
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 0,
+          "index": 3,
+          "level": 3,
+          "type": "Unified",
+          "size_text": "98304K",
+          "size_bytes": 100663296,
+          "line_size": 64,
+          "shared_cpu_list": "0-3",
+          "shared_cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 1,
+          "index": 0,
+          "level": 1,
+          "type": "Data",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "1",
+          "shared_cpus": [
+            1
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 1,
+          "index": 1,
+          "level": 1,
+          "type": "Instruction",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "1",
+          "shared_cpus": [
+            1
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 1,
+          "index": 2,
+          "level": 2,
+          "type": "Unified",
+          "size_text": "3072K",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "shared_cpu_list": "1",
+          "shared_cpus": [
+            1
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 2,
+          "index": 0,
+          "level": 1,
+          "type": "Data",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "2",
+          "shared_cpus": [
+            2
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 2,
+          "index": 1,
+          "level": 1,
+          "type": "Instruction",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "2",
+          "shared_cpus": [
+            2
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 2,
+          "index": 2,
+          "level": 2,
+          "type": "Unified",
+          "size_text": "3072K",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "shared_cpu_list": "2",
+          "shared_cpus": [
+            2
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 3,
+          "index": 0,
+          "level": 1,
+          "type": "Data",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "3",
+          "shared_cpus": [
+            3
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 3,
+          "index": 1,
+          "level": 1,
+          "type": "Instruction",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "3",
+          "shared_cpus": [
+            3
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 3,
+          "index": 2,
+          "level": 2,
+          "type": "Unified",
+          "size_text": "3072K",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "shared_cpu_list": "3",
+          "shared_cpus": [
+            3
+          ],
+          "missing_fields": []
+        }
+      ],
+      "levels": {
+        "L1d": {
+          "level": 1,
+          "type": "Data",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "sharing": [
+            {
+              "shared_cpu_list": "0",
+              "cpus": [
+                0
+              ]
+            },
+            {
+              "shared_cpu_list": "1",
+              "cpus": [
+                1
+              ]
+            },
+            {
+              "shared_cpu_list": "2",
+              "cpus": [
+                2
+              ]
+            },
+            {
+              "shared_cpu_list": "3",
+              "cpus": [
+                3
+              ]
+            }
+          ]
+        },
+        "L1i": {
+          "level": 1,
+          "type": "Instruction",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "sharing": [
+            {
+              "shared_cpu_list": "0",
+              "cpus": [
+                0
+              ]
+            },
+            {
+              "shared_cpu_list": "1",
+              "cpus": [
+                1
+              ]
+            },
+            {
+              "shared_cpu_list": "2",
+              "cpus": [
+                2
+              ]
+            },
+            {
+              "shared_cpu_list": "3",
+              "cpus": [
+                3
+              ]
+            }
+          ]
+        },
+        "L2u": {
+          "level": 2,
+          "type": "Unified",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "sharing": [
+            {
+              "shared_cpu_list": "0",
+              "cpus": [
+                0
+              ]
+            },
+            {
+              "shared_cpu_list": "1",
+              "cpus": [
+                1
+              ]
+            },
+            {
+              "shared_cpu_list": "2",
+              "cpus": [
+                2
+              ]
+            },
+            {
+              "shared_cpu_list": "3",
+              "cpus": [
+                3
+              ]
+            }
+          ]
+        },
+        "L3u": {
+          "level": 3,
+          "type": "Unified",
+          "size_bytes": 100663296,
+          "line_size": 64,
+          "sharing": [
+            {
+              "shared_cpu_list": "0-3",
+              "cpus": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "perf": {
+      "available": true,
+      "reason": ""
+    },
+    "procfs": {
+      "available": true,
+      "reason": null
+    }
+  },
+  "threads": 4,
+  "layer_times": [
+    {
+      "model": "resnet50",
+      "rows": [
+        {
+          "module": "Conv2d",
+          "calls": 53,
+          "profiler_calls": 53,
+          "tensortrace_ms": 53.623,
+          "torch_profiler_ms": 53.275,
+          "ratio": 1.007
+        },
+        {
+          "module": "BatchNorm2d",
+          "calls": 53,
+          "profiler_calls": 53,
+          "tensortrace_ms": 1.367,
+          "torch_profiler_ms": 1.111,
+          "ratio": 1.231
+        },
+        {
+          "module": "MaxPool2d",
+          "calls": 1,
+          "profiler_calls": 1,
+          "tensortrace_ms": 1.316,
+          "torch_profiler_ms": 1.308,
+          "ratio": 1.006
+        },
+        {
+          "module": "Linear",
+          "calls": 1,
+          "profiler_calls": 1,
+          "tensortrace_ms": 0.68,
+          "torch_profiler_ms": 0.675,
+          "ratio": 1.007
+        },
+        {
+          "module": "ReLU",
+          "calls": 49,
+          "profiler_calls": 49,
+          "tensortrace_ms": 0.52,
+          "torch_profiler_ms": 0.414,
+          "ratio": 1.256
+        },
+        {
+          "module": "AdaptiveAvgPool2d",
+          "calls": 1,
+          "profiler_calls": 1,
+          "tensortrace_ms": 0.058,
+          "torch_profiler_ms": 0.038,
+          "ratio": 1.531
+        }
+      ]
+    },
+    {
+      "model": "bert-base",
+      "rows": [
+        {
+          "module": "Linear",
+          "calls": 73,
+          "profiler_calls": 73,
+          "tensortrace_ms": 123.577,
+          "torch_profiler_ms": 122.368,
+          "ratio": 1.01
+        },
+        {
+          "module": "GELU",
+          "calls": 12,
+          "profiler_calls": 12,
+          "tensortrace_ms": 3.667,
+          "torch_profiler_ms": 3.555,
+          "ratio": 1.032
+        },
+        {
+          "module": "LayerNorm",
+          "calls": 25,
+          "profiler_calls": 25,
+          "tensortrace_ms": 0.767,
+          "torch_profiler_ms": 0.587,
+          "ratio": 1.307
+        },
+        {
+          "module": "Embedding",
+          "calls": 2,
+          "profiler_calls": 2,
+          "tensortrace_ms": 0.069,
+          "torch_profiler_ms": 0.049,
+          "ratio": 1.412
+        }
+      ]
+    }
+  ],
+  "operator_times": [
+    {
+      "model": "resnet50",
+      "operators": 6,
+      "largest_difference_ms": 0.0,
+      "runs_in_trace": 30,
+      "nodes_over_wall_time": 0.9948,
+      "ort_run_over_wall_time": 0.9994
+    },
+    {
+      "model": "bert-base",
+      "operators": 12,
+      "largest_difference_ms": 0.0,
+      "runs_in_trace": 30,
+      "nodes_over_wall_time": 0.9894,
+      "ort_run_over_wall_time": 0.9997
+    }
+  ],
+  "memory": [
+    {
+      "model": "resnet50",
+      "samples_compared": 250,
+      "median_difference_mb": 0.0,
+      "p95_difference_mb": 3.938,
+      "sampler_peak_mb": 1218.3,
+      "status_peak_mb": 1218.3
+    }
+  ],
+  "counters": [
+    {
+      "model": "resnet50",
+      "iterations": 30,
+      "rows": [
+        {
+          "event": "cycles",
+          "tensortrace": 22427862037.0,
+          "perf_stat": 21867354895.0,
+          "ratio": 1.026
+        },
+        {
+          "event": "instructions",
+          "tensortrace": 68256105797.0,
+          "perf_stat": 65899144785.0,
+          "ratio": 1.036
+        },
+        {
+          "event": "cache-references",
+          "tensortrace": 15388082982.0,
+          "perf_stat": 14930126048.0,
+          "ratio": 1.031
+        },
+        {
+          "event": "cache-misses",
+          "tensortrace": 799293209.0,
+          "perf_stat": 796611493.0,
+          "ratio": 1.003
+        },
+        {
+          "event": "page-faults",
+          "tensortrace": 6884.0,
+          "perf_stat": 5268.0,
+          "ratio": 1.307
+        },
+        {
+          "event": "context-switches",
+          "tensortrace": 1609.0,
+          "perf_stat": 1022.0,
+          "ratio": 1.574
+        }
+      ]
+    },
+    {
+      "model": "bert-base",
+      "iterations": 30,
+      "rows": [
+        {
+          "event": "cycles",
+          "tensortrace": 51145092745.0,
+          "perf_stat": 50542676387.0,
+          "ratio": 1.012
+        },
+        {
+          "event": "instructions",
+          "tensortrace": 148734193375.0,
+          "perf_stat": 146405850317.0,
+          "ratio": 1.016
+        },
+        {
+          "event": "cache-references",
+          "tensortrace": 31230598831.0,
+          "perf_stat": 30749874502.0,
+          "ratio": 1.016
+        },
+        {
+          "event": "cache-misses",
+          "tensortrace": 1112289460.0,
+          "perf_stat": 1113118792.0,
+          "ratio": 0.999
+        },
+        {
+          "event": "page-faults",
+          "tensortrace": 17186.0,
+          "perf_stat": 5639.0,
+          "ratio": 3.048
+        },
+        {
+          "event": "context-switches",
+          "tensortrace": 2807.0,
+          "perf_stat": 2709.0,
+          "ratio": 1.036
+        }
+      ]
+    }
+  ],
+  "overhead": [
+    {
+      "model": "resnet50",
+      "rows": [
+        {
+          "variant": "nothing",
+          "median_ms": 57.653,
+          "overhead_percent": 0.0
+        },
+        {
+          "variant": "layer hooks",
+          "median_ms": 58.295,
+          "overhead_percent": 1.38
+        },
+        {
+          "variant": "sampler",
+          "median_ms": 58.019,
+          "overhead_percent": 0.76
+        },
+        {
+          "variant": "sampler and perf",
+          "median_ms": 58.239,
+          "overhead_percent": 0.98
+        },
+        {
+          "variant": "everything",
+          "median_ms": 59.016,
+          "overhead_percent": 2.66
+        }
+      ]
+    },
+    {
+      "model": "bert-base",
+      "rows": [
+        {
+          "variant": "nothing",
+          "median_ms": 131.622,
+          "overhead_percent": 0.0
+        },
+        {
+          "variant": "layer hooks",
+          "median_ms": 132.062,
+          "overhead_percent": 0.37
+        },
+        {
+          "variant": "sampler",
+          "median_ms": 132.645,
+          "overhead_percent": 0.88
+        },
+        {
+          "variant": "sampler and perf",
+          "median_ms": 132.761,
+          "overhead_percent": 0.98
+        },
+        {
+          "variant": "everything",
+          "median_ms": 133.523,
+          "overhead_percent": 1.42
+        }
+      ]
+    },
+    {
+      "model": "mlp",
+      "rows": [
+        {
+          "variant": "nothing",
+          "median_ms": 0.075,
+          "overhead_percent": 0.0
+        },
+        {
+          "variant": "layer hooks",
+          "median_ms": 0.087,
+          "overhead_percent": 15.67
+        },
+        {
+          "variant": "sampler",
+          "median_ms": 0.075,
+          "overhead_percent": 0.29
+        },
+        {
+          "variant": "sampler and perf",
+          "median_ms": 0.075,
+          "overhead_percent": -0.18
+        },
+        {
+          "variant": "everything",
+          "median_ms": 0.088,
+          "overhead_percent": 17.03
+        }
+      ]
+    }
+  ]
+}

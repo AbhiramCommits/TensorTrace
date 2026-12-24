@@ -1,6 +1,6 @@
-"""``perf stat`` discovery, execution, and CSV parsing.
+"""``perf stat`` discovery, attachment to this process, and CSV parsing.
 
-The parser is intentionally independent of the subprocess wrapper so captured
+The parser is independent of the subprocess wrapper so captured
 CSV text can be tested exactly. Missing binaries, restrictive
 ``perf_event_paranoid`` settings, and unsupported PMU events all degrade to an
 explicit ``available``/``reason`` pair instead of an exception.
@@ -8,10 +8,15 @@ explicit ``available``/``reason`` pair instead of an exception.
 
 from __future__ import annotations
 
+import os
+import re
 import shutil
+import signal
 import subprocess
+import tempfile
 from dataclasses import dataclass, field
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 DEFAULT_EVENTS: tuple[str, ...] = (
@@ -24,6 +29,14 @@ DEFAULT_EVENTS: tuple[str, ...] = (
 )
 
 PerfCounter = tuple[float | None, str, float | None]
+
+# perf 6.10 and newer print a sentence instead of a CSV row for these.
+_UNSUPPORTED = re.compile(r"^The (\S+) event is not supported")
+
+
+def _event_name(text: str) -> str:
+    """Drop the modifier perf adds to an event, such as ``:u`` when only user space counts."""
+    return re.sub(r":[a-zA-Z]+$", "", text.strip())
 
 
 @dataclass
@@ -112,12 +125,16 @@ def parse_perf_stat_csv(text: str) -> dict[str, PerfCounter]:
         line = line.strip()
         if not line or line.startswith("#"):
             continue
+        unsupported = _UNSUPPORTED.match(line)
+        if unsupported:
+            counters[_event_name(unsupported.group(1))] = (None, "<not supported>", None)
+            continue
         parts = line.split(",")
         if len(parts) < 3:
             continue
         value_text = parts[0].strip()
         unit = parts[1].strip()
-        event = parts[2].strip()
+        event = _event_name(parts[2])
         if not event or " " in event:
             # Summary rows such as "seconds time elapsed" are not counters.
             continue
@@ -142,49 +159,106 @@ def parse_perf_stat_csv(text: str) -> dict[str, PerfCounter]:
     return counters
 
 
-def run_perf_stat(
-    cmd_argv: list[str],
-    events: tuple[str, ...] | list[str] = DEFAULT_EVENTS,
-    timeout: float = 600.0,
-) -> PerfResult:
-    """Run ``cmd_argv`` under ``perf stat -x, -e <events>`` and parse the counters."""
-    if not perf_available():
-        return PerfResult(available=False, reason=perf_unavailable_reason())
-    binary = shutil.which("perf")
-    if binary is None:  # pragma: no cover - guarded by perf_available
-        return PerfResult(available=False, reason="perf binary disappeared after probe")
-    command = [binary, "stat", "-x,", "-e", ",".join(events), "--", *cmd_argv]
-    try:
-        completed = subprocess.run(
-            command,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=False,
+class PerfWindow:
+    """Counts this process, all its threads included, between ``start`` and ``stop``.
+
+    ``perf stat`` attaches to the process with counting switched off. Start and stop
+    are commands on a pipe that perf acknowledges, so its own startup is not counted.
+    """
+
+    def __init__(self, events: tuple[str, ...] | list[str] = DEFAULT_EVENTS) -> None:
+        self.events = tuple(events)
+        self.result = PerfResult(available=False, reason="not started")
+        self._child: subprocess.Popen[bytes] | None = None
+
+    def attach(self) -> None:
+        """Start perf. Call this after the worker threads exist."""
+        if not perf_available():
+            self.result = PerfResult(available=False, reason=perf_unavailable_reason())
+            return
+        control_read, self._control = os.pipe()
+        self._ack, ack_write = os.pipe()
+        handle, name = tempfile.mkstemp(prefix="tensortrace-perf-")
+        os.close(handle)
+        self._output = Path(name)
+        self._command = [
+            shutil.which("perf") or "perf",
+            "stat",
+            "-x,",
+            "-D",
+            "-1",
+            f"--control=fd:{control_read},{ack_write}",
+            "-o",
+            name,
+            "-e",
+            ",".join(self.events),
+            "-p",
+            str(os.getpid()),
+        ]
+        self._child = subprocess.Popen(
+            self._command,
+            pass_fds=(control_read, ack_write),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
         )
-    except (OSError, subprocess.SubprocessError) as exc:
-        return PerfResult(
-            available=False,
-            reason=f"perf stat failed to start: {exc}",
-            command=command,
-        )
-    raw = (completed.stderr or "") + (completed.stdout or "")
-    counters = parse_perf_stat_csv(raw)
-    if completed.returncode != 0 and not counters:
-        lines = raw.strip().splitlines()
-        reason = lines[-1] if lines else f"perf exited with {completed.returncode}"
-        return PerfResult(
-            available=False,
-            reason=reason,
-            command=command,
-            returncode=completed.returncode,
+        os.close(control_read)
+        os.close(ack_write)
+        if not self._send("ping"):
+            self._finish()
+            detail = self.result.raw.strip().splitlines()
+            self.result = PerfResult(
+                available=False,
+                reason=f"perf could not attach: {detail[-1] if detail else 'no message'}",
+                command=self._command,
+                returncode=self.result.returncode,
+            )
+
+    def _send(self, command: str) -> bool:
+        """Send one command and wait for perf to confirm it."""
+        try:
+            os.write(self._control, f"{command}\n".encode())
+            return b"ack" in os.read(self._ack, 16)  # empty when perf has exited
+        except OSError:
+            return False
+
+    def start(self) -> None:
+        """Begin counting."""
+        if self._child is not None:
+            self._send("enable")
+
+    def stop(self) -> None:
+        """Stop counting; :meth:`close` reads the result."""
+        if self._child is not None:
+            self._send("disable")
+
+    def _finish(self) -> None:
+        """End perf and parse what it wrote."""
+        assert self._child is not None
+        if self._child.poll() is None:
+            self._child.send_signal(signal.SIGINT)
+        try:
+            self._child.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            self._child.kill()
+            self._child.wait()
+        os.close(self._control)
+        os.close(self._ack)
+        raw = self._output.read_text(encoding="utf-8", errors="replace")
+        self._output.unlink()
+        counters = parse_perf_stat_csv(raw)
+        counted = any(value is not None for value, _, _ in counters.values())
+        self.result = PerfResult(
+            available=counted,
+            reason="" if counted else "perf counted none of the events",
+            counters=counters,
+            command=self._command,
+            returncode=self._child.returncode,
             raw=raw,
         )
-    return PerfResult(
-        available=True,
-        reason="",
-        counters=counters,
-        command=command,
-        returncode=completed.returncode,
-        raw=raw,
-    )
+        self._child = None
+
+    def close(self) -> PerfResult:
+        """End perf if it runs and return the counters."""
+        if self._child is not None:
+            self._finish()
+        return self.result

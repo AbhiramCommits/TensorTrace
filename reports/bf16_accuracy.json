@@ -1,0 +1,34 @@
+[
+  {
+    "backend": "torch",
+    "mode": "fp32",
+    "photos": 1000,
+    "correct": 850,
+    "median_ms": 58.05
+  },
+  {
+    "backend": "torch",
+    "mode": "bf16",
+    "photos": 1000,
+    "correct": 850,
+    "median_ms": 34.4,
+    "predictions_changed": 4,
+    "largest_score_change": 0.6135
+  },
+  {
+    "backend": "onnx",
+    "mode": "fp32",
+    "photos": 1000,
+    "correct": 850,
+    "median_ms": 51.0
+  },
+  {
+    "backend": "onnx",
+    "mode": "bf16",
+    "photos": 1000,
+    "correct": 850,
+    "median_ms": 50.97,
+    "predictions_changed": 0,
+    "largest_score_change": 0.0
+  }
+]

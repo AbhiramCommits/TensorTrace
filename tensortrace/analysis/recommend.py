@@ -81,6 +81,32 @@ def _batch_recommendation(result: RunResult) -> Recommendation | None:
     )
 
 
+_MATRIX_OPS = {"Conv2d", "Linear"}
+
+
+def _bf16_recommendation(result: RunResult) -> Recommendation | None:
+    """Recommend bfloat16 when the CPU has it and matrix work dominates."""
+    unused = (result.system.get("cpu") or {}).get("bf16") and not result.config.get("bf16")
+    if result.backend != "torch" or not unused:
+        return None
+    total = sum(layer.total_ms for layer in result.layers)
+    matrix = sum(layer.total_ms for layer in result.layers if layer.op_type in _MATRIX_OPS)
+    if not total or matrix / total < 0.5:
+        return None
+    return Recommendation(
+        severity="info",
+        code="ENABLE_BF16",
+        message=(
+            "The CPU has bfloat16 matrix instructions that this run did not use. Try --bf16, "
+            "and check the model's accuracy, because the outputs change."
+        ),
+        evidence=(
+            f"bf16 in /proc/cpuinfo; {100 * matrix / total:.1f}% of layer time is "
+            "convolution and matrix multiplication"
+        ),
+    )
+
+
 def generate_recommendations(result: RunResult) -> list[Recommendation]:
     """Return ordered recommendations for one run result."""
     recommendations: list[Recommendation] = []
@@ -144,6 +170,10 @@ def generate_recommendations(result: RunResult) -> list[Recommendation]:
                 evidence=f"measured graph_optimization_level={graph_level!r}",
             )
         )
+
+    bf16_recommendation = _bf16_recommendation(result)
+    if bf16_recommendation is not None:
+        recommendations.append(bf16_recommendation)
 
     batch_recommendation = _batch_recommendation(result)
     if batch_recommendation is not None:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -26,6 +27,11 @@ def _add_common_run_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--threads", type=int, default=0)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--bf16",
+        action="store_true",
+        help="let PyTorch compute in bfloat16 (Arm CPUs with bf16; changes the outputs)",
+    )
     parser.add_argument("--out", type=Path, default=Path("reports"))
 
 
@@ -60,6 +66,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _cmd_run(args: argparse.Namespace) -> int:
     """Profile the selected backend(s), save JSON results, and print a summary."""
+    if args.bf16 and args.backend != "torch":
+        print("tensortrace run: --bf16 needs --backend torch", file=sys.stderr)
+        return 2
     base = RunConfig(
         model=args.model,
         backend="torch" if args.backend == "both" else args.backend,
@@ -69,7 +78,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
         threads=args.threads,
         output_dir=args.out,
         seed=args.seed,
+        bf16=args.bf16,
     )
+    # On Arm, PyTorch's kernels ignore torch.set_num_threads and read this when they load.
+    os.environ["OMP_NUM_THREADS"] = str(base.effective_threads())
     backends = list(DEFAULT_BACKENDS) if args.backend == "both" else [args.backend]
     for backend in backends:
         config = replace(base, backend=backend)

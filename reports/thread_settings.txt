@@ -1,0 +1,23 @@
+Cores that PyTorch 2.14.1 keeps busy for a requested thread count, Arm Neoverse, 4 CPUs, 15 iterations.
+"torch": torch.set_num_threads() only, as TensorTrace did before. "OMP": OMP_NUM_THREADS as well.
+"pinned": torch.set_num_threads() and taskset to as many CPUs.
+
+model      requested  setting  median ms  cores busy
+bert-base  1          torch        190.4        2.83
+bert-base  1          OMP          534.4        1.01
+bert-base  1          pinned       536.0        0.99
+bert-base  2          torch        170.9        3.34
+bert-base  2          OMP          272.5        1.99
+bert-base  2          pinned       272.8        2.06
+bert-base  4          torch        145.0        3.83
+bert-base  4          OMP          144.7        4.04
+bert-base  4          pinned       159.3        3.63
+resnet50   1          torch        148.0        1.42
+resnet50   1          OMP          203.4        1.00
+resnet50   1          pinned       207.5        0.99
+resnet50   2          torch         90.1        2.88
+resnet50   2          OMP          125.8        1.94
+resnet50   2          pinned       124.0        1.91
+resnet50   4          torch         72.8        4.05
+resnet50   4          OMP           71.3        3.69
+resnet50   4          pinned        70.7        3.80

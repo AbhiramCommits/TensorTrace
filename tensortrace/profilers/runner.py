@@ -52,6 +52,8 @@ class MeasurementWindow:
 def profile_backend(config: RunConfig, window: AbstractContextManager | None = None) -> RunResult:
     """Run the requested inference backend; ``window`` surrounds the measured iterations."""
     if config.backend == "torch":
+        if config.bf16:  # oneDNN reads this once, so a process stays in this mode
+            os.environ["DNNL_DEFAULT_FPMATH_MODE"] = "BF16"
         from tensortrace.profilers.torch_profiler import profile_torch
 
         return profile_torch(config, window)

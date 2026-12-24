@@ -26,6 +26,11 @@ def _add_common_run_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--threads", type=int, default=0)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--bf16",
+        action="store_true",
+        help="let matrix kernels compute in bfloat16 (Arm CPUs with bf16; changes the outputs)",
+    )
     parser.add_argument("--out", type=Path, default=Path("reports"))
 
 
@@ -69,6 +74,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         threads=args.threads,
         output_dir=args.out,
         seed=args.seed,
+        bf16=args.bf16,
     )
     backends = list(DEFAULT_BACKENDS) if args.backend == "both" else [args.backend]
     for backend in backends:

@@ -111,7 +111,7 @@ def parse_ort_profile(json_obj: Any) -> list[dict[str, Any]]:
         except (TypeError, ValueError):
             continue
         op_name = str(args.get("op_name") or args.get("op_type") or "")
-        name = str(event.get("name") or op_name or "unknown")
+        name = str(event.get("name") or op_name or "unknown").removesuffix("_kernel_time")
         op_type = str(args.get("op_type") or op_name or name.split("_")[0])
         timestamp = event.get("ts")
         run_index: int | None = None
@@ -245,6 +245,8 @@ def profile_onnx(
     options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
     options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     options.enable_profiling = True
+    if config.bf16:
+        options.add_session_config_entry("mlas.enable_gemm_fastmath_arm64_bfloat16", "1")
     session = ort.InferenceSession(
         str(model_path), sess_options=options, providers=["CPUExecutionProvider"]
     )

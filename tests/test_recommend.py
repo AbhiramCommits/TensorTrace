@@ -177,3 +177,15 @@ def test_recommendations_are_deterministically_ordered(result_factory) -> None:
     )
     assert _codes(result) == ["CACHE_BLOCKING", "REMEASURE"]
     assert _codes(result) == _codes(result)
+
+
+def test_bf16_is_recommended_only_when_unused_and_worthwhile(result_factory) -> None:
+    system = {"cpu": {"bf16": True, "physical_cores": 4}}
+    config = {"effective_threads": 4}
+    recommendations = generate_recommendations(result_factory(system=system, config=config))
+    assert [rec.code for rec in recommendations] == ["ENABLE_BF16"]
+    assert "100.0% of layer time" in recommendations[0].evidence
+    assert _codes(result_factory(system=system, config=config | {"bf16": True})) == []
+    layers = result_factory().layers
+    layers[0].op_type = "Embedding"
+    assert _codes(result_factory(system=system, config=config, layers=layers)) == []

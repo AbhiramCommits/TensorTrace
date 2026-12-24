@@ -96,6 +96,7 @@ def _config_rows(result: RunResult) -> list[list[Any]]:
         ["Warmup iterations", config.get("warmup")],
         ["Threads requested", config.get("threads")],
         ["Threads effective", config.get("effective_threads")],
+        ["bfloat16 kernels", "on" if config.get("bf16") else "off"],
         ["Seed", config.get("seed")],
     ]
     if extra.get("input_shape"):

@@ -231,6 +231,12 @@ def procfs_available() -> bool:
     return Path("/proc/stat").is_file() and Path("/proc/self/status").is_file()
 
 
+def cpu_has_bf16(cpuinfo: dict[str, str] | None = None) -> bool:
+    """Return whether an Arm CPU has bfloat16 matrix instructions."""
+    info = read_cpuinfo() if cpuinfo is None else cpuinfo
+    return "bf16" in info.get("Features", "").split()
+
+
 def cpu_model() -> str:
     """Return the host CPU model, using procfs first and platform fallbacks next."""
     info = read_cpuinfo()

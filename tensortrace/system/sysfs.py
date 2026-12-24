@@ -15,7 +15,7 @@ from typing import Any
 
 import psutil
 
-from tensortrace.system.procfs import cpu_model, read_meminfo
+from tensortrace.system.procfs import cpu_has_bf16, cpu_model, read_meminfo
 
 _SIZE_SUFFIXES = {"K": 1024, "M": 1024**2, "G": 1024**3}
 _TYPE_CODES = {"data": "d", "instruction": "i", "unified": "u"}
@@ -314,6 +314,7 @@ def collect_sysinfo() -> dict[str, Any]:
         },
         "cpu": {
             "model": cpu_model(),
+            "bf16": cpu_has_bf16(),
             "logical_cores": os.cpu_count(),
             "physical_cores": psutil.cpu_count(logical=False),
             "affinity": affinity,

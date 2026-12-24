@@ -15,25 +15,27 @@ from pathlib import Path
 from tensortrace.analysis.hotspots import ipc
 from tensortrace.profilers.schema import RunResult
 
-# Environment variables on top of the defaults, and the thread count (0: one per CPU).
-SETTINGS: dict[str, tuple[dict[str, str], int]] = {
-    "default": ({}, 0),
-    "1 thread": ({}, 1),
-    "2 threads": ({}, 2),
-    "8 threads": ({}, 8),
+# Command-line options, and environment variables on top of the current ones.
+SETTINGS: dict[str, tuple[list[str], dict[str, str]]] = {
+    "default": ([], {}),
+    "bf16": (["--bf16"], {}),
+    "1 thread": (["--threads", "1"], {}),
+    "1 thread, bf16": (["--threads", "1", "--bf16"], {}),
+    "2 threads": (["--threads", "2"], {}),
+    "8 threads": (["--threads", "8"], {}),
     "keep freed memory": (
-        {"MALLOC_TOP_PAD_": "536870912", "MALLOC_MMAP_THRESHOLD_": "1073741824",
-         "MALLOC_TRIM_THRESHOLD_": "1073741824"}, 0),
-    "huge pages": ({"THP_MEM_ALLOC_ENABLE": "1"}, 0),
-    "bfloat16 kernels": ({"DNNL_DEFAULT_FPMATH_MODE": "BF16"}, 0),
+        [], {"MALLOC_TOP_PAD_": "536870912", "MALLOC_MMAP_THRESHOLD_": "1073741824",
+             "MALLOC_TRIM_THRESHOLD_": "1073741824"}),
+    "huge pages": ([], {"THP_MEM_ALLOC_ENABLE": "1"}),
 }
 
 
-def profile(model: str, backend: str, env: dict[str, str], threads: int, iters: int) -> RunResult:
+def profile(model: str, backend: str, setting: str, iters: int) -> RunResult:
+    options, env = SETTINGS[setting]
     with tempfile.TemporaryDirectory() as out:
         subprocess.run(
             [sys.executable, "-m", "tensortrace.cli", "run", "--model", model, "--backend", backend,
-             "--iters", str(iters), "--warmup", "5", "--threads", str(threads), "--out", out],
+             "--iters", str(iters), "--warmup", "5", "--out", out, *options],
             env=os.environ | env, check=True, stdout=subprocess.DEVNULL)
         return RunResult.load(next(Path(out).glob("run-*.json")))
 
@@ -60,15 +62,9 @@ def main() -> int:
         for backend in ("torch", "onnx"):
             runs: dict[str, list[RunResult]] = {name: [] for name in SETTINGS}
             for _ in range(args.rounds):
-                for name, (env, threads) in SETTINGS.items():
-                    if backend == "onnx" and set(env) - {"THP_MEM_ALLOC_ENABLE"} == {
-                        "DNNL_DEFAULT_FPMATH_MODE"
-                    }:
-                        continue  # ONNX Runtime does not use oneDNN here
-                    runs[name].append(profile(model, backend, env, threads, args.iters))
+                for name in SETTINGS:
+                    runs[name].append(profile(model, backend, name, args.iters))
             for name, results in runs.items():
-                if not results:
-                    continue
                 row = {
                     "model": model, "backend": backend, "setting": name,
                     "median_ms": middle([r.latency["median_ms"] for r in results]),

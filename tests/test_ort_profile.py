@@ -23,7 +23,7 @@ def test_parse_ort_profile_exact_rows(fixtures_dir: Path) -> None:
     assert [row["duration_us"] for row in rows] == [325.0, 28.0, 12.0]
     assert [row["run_index"] for row in rows] == [0, 1, 2]
     for row in rows:
-        assert row["name"] == "fused /fc/Gemm_kernel_time"
+        assert row["name"] == "fused /fc/Gemm"
         assert row["op_type"] == "FusedGemm"
         assert row["output_bytes"] == 32
         assert row["self_memory_bytes"] == 560
@@ -75,7 +75,7 @@ def test_rows_to_layers_by_name(fixtures_dir: Path) -> None:
     layers = rows_to_layers(rows, iterations=3)
     assert len(layers) == 1
     layer = layers[0]
-    assert layer.name == "fused /fc/Gemm_kernel_time"
+    assert layer.name == "fused /fc/Gemm"
     assert layer.op_type == "FusedGemm"
     assert layer.total_ms == 0.365
     assert layer.mean_ms == 0.121667

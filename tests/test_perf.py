@@ -75,7 +75,7 @@ def test_window_without_perf_reports_the_reason(monkeypatch) -> None:
 
 
 def test_parse_output_of_perf_7(fixtures_dir) -> None:
-    counters = parse_perf_stat_csv((fixtures_dir / "perf_stat_neoverse_n2.csv").read_text())
+    counters = parse_perf_stat_csv((fixtures_dir / "perf_stat_7.0.csv").read_text())
     assert counters["cycles"] == (225262423.0, "", 100.0)
     assert counters["task-clock"] == (66.66, "msec", 100.0)
     assert counters["LLC-load-misses"] == (None, "<not supported>", None)

@@ -15,6 +15,8 @@ DEFAULT_BACKENDS: tuple[str, ...] = ("torch", "onnx")
 class RunConfig:
     """Everything needed to reproduce a single profiling run.
 
+    ``bf16`` lets the matrix kernels of an Arm CPU round their inputs to bfloat16.
+
     ``threads`` is the requested intra-op thread count. A value of ``0`` means
     "use every logical CPU currently available to the process"; resolve it with
     :meth:`effective_threads` so the recorded config is what actually ran.
@@ -28,6 +30,7 @@ class RunConfig:
     threads: int = 0
     output_dir: Path = field(default_factory=lambda: Path("reports"))
     seed: int = 42
+    bf16: bool = False
 
     def __post_init__(self) -> None:
         """Normalize paths and validate numeric fields."""

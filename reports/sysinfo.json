@@ -1,51 +1,405 @@
 {
   "host": {
-    "system": "Darwin",
-    "release": "27.0.0",
-    "machine": "arm64",
-    "python": "3.11.14",
-    "linux": false
+    "system": "Linux",
+    "release": "7.0.0-1020-azure",
+    "machine": "aarch64",
+    "python": "3.12.16",
+    "linux": true
   },
   "cpu": {
-    "model": "Apple M3",
-    "logical_cores": 8,
-    "physical_cores": 8,
+    "model": "Arm Neoverse-V3",
+    "bf16": true,
+    "logical_cores": 4,
+    "physical_cores": 4,
     "affinity": {
       "cpus": [
         0,
         1,
         2,
-        3,
-        4,
-        5,
-        6,
-        7
+        3
       ],
-      "mask": "ff",
-      "source": "os.cpu_count fallback"
+      "mask": "f",
+      "source": "os.sched_getaffinity"
     },
-    "affinity_numa_nodes": []
+    "affinity_numa_nodes": [
+      "node0"
+    ]
   },
   "memory": {
-    "total_kb": 16777216
+    "total_kb": 16324080
   },
   "numa": {
-    "available": false,
-    "reason": "/sys/devices/system/node is not present on this host",
-    "nodes": {}
+    "available": true,
+    "reason": null,
+    "nodes": {
+      "node0": {
+        "node_id": 0,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "cpu_list": "0-3",
+        "meminfo": {
+          "MemTotal": 16324080,
+          "MemFree": 12237124,
+          "MemUsed": 4086956,
+          "SwapCached": 0,
+          "Active": 986580,
+          "Inactive": 2483112,
+          "Active(anon)": 568212,
+          "Inactive(anon)": 0,
+          "Active(file)": 418368,
+          "Inactive(file)": 2483112,
+          "Unevictable": 45692,
+          "Mlocked": 42620,
+          "Dirty": 739392,
+          "Writeback": 16,
+          "FilePages": 2957008,
+          "Mapped": 334348,
+          "AnonPages": 558828,
+          "Shmem": 47888,
+          "KernelStack": 4096,
+          "ShadowCallStack": 1036,
+          "PageTables": 6680,
+          "SecPageTables": 0,
+          "NFS_Unstable": 0,
+          "Bounce": 0,
+          "WritebackTmp": 0,
+          "KReclaimable": 151904,
+          "Slab": 237892,
+          "SReclaimable": 151904,
+          "SUnreclaim": 85988,
+          "AnonHugePages": 0,
+          "ShmemHugePages": 0,
+          "ShmemPmdMapped": 0,
+          "FileHugePages": 88064,
+          "FilePmdMapped": 0,
+          "GPUActive": 0,
+          "GPUReclaim": 0,
+          "HugePages_Total": 0,
+          "HugePages_Free": 0,
+          "HugePages_Surp": 0
+        },
+        "distance": [
+          10
+        ]
+      }
+    }
   },
   "cache": {
-    "available": false,
-    "reason": "/sys/devices/system/cpu is not present on this host",
-    "caches": [],
-    "levels": {}
+    "available": true,
+    "reason": null,
+    "caches": [
+      {
+        "cpu": 0,
+        "index": 0,
+        "level": 1,
+        "type": "Data",
+        "size_text": "64K",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "shared_cpu_list": "0",
+        "shared_cpus": [
+          0
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 0,
+        "index": 1,
+        "level": 1,
+        "type": "Instruction",
+        "size_text": "64K",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "shared_cpu_list": "0",
+        "shared_cpus": [
+          0
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 0,
+        "index": 2,
+        "level": 2,
+        "type": "Unified",
+        "size_text": "3072K",
+        "size_bytes": 3145728,
+        "line_size": 64,
+        "shared_cpu_list": "0",
+        "shared_cpus": [
+          0
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 0,
+        "index": 3,
+        "level": 3,
+        "type": "Unified",
+        "size_text": "98304K",
+        "size_bytes": 100663296,
+        "line_size": 64,
+        "shared_cpu_list": "0-3",
+        "shared_cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 1,
+        "index": 0,
+        "level": 1,
+        "type": "Data",
+        "size_text": "64K",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "shared_cpu_list": "1",
+        "shared_cpus": [
+          1
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 1,
+        "index": 1,
+        "level": 1,
+        "type": "Instruction",
+        "size_text": "64K",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "shared_cpu_list": "1",
+        "shared_cpus": [
+          1
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 1,
+        "index": 2,
+        "level": 2,
+        "type": "Unified",
+        "size_text": "3072K",
+        "size_bytes": 3145728,
+        "line_size": 64,
+        "shared_cpu_list": "1",
+        "shared_cpus": [
+          1
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 2,
+        "index": 0,
+        "level": 1,
+        "type": "Data",
+        "size_text": "64K",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "shared_cpu_list": "2",
+        "shared_cpus": [
+          2
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 2,
+        "index": 1,
+        "level": 1,
+        "type": "Instruction",
+        "size_text": "64K",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "shared_cpu_list": "2",
+        "shared_cpus": [
+          2
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 2,
+        "index": 2,
+        "level": 2,
+        "type": "Unified",
+        "size_text": "3072K",
+        "size_bytes": 3145728,
+        "line_size": 64,
+        "shared_cpu_list": "2",
+        "shared_cpus": [
+          2
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 3,
+        "index": 0,
+        "level": 1,
+        "type": "Data",
+        "size_text": "64K",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "shared_cpu_list": "3",
+        "shared_cpus": [
+          3
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 3,
+        "index": 1,
+        "level": 1,
+        "type": "Instruction",
+        "size_text": "64K",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "shared_cpu_list": "3",
+        "shared_cpus": [
+          3
+        ],
+        "missing_fields": []
+      },
+      {
+        "cpu": 3,
+        "index": 2,
+        "level": 2,
+        "type": "Unified",
+        "size_text": "3072K",
+        "size_bytes": 3145728,
+        "line_size": 64,
+        "shared_cpu_list": "3",
+        "shared_cpus": [
+          3
+        ],
+        "missing_fields": []
+      }
+    ],
+    "levels": {
+      "L1d": {
+        "level": 1,
+        "type": "Data",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "sharing": [
+          {
+            "shared_cpu_list": "0",
+            "cpus": [
+              0
+            ]
+          },
+          {
+            "shared_cpu_list": "1",
+            "cpus": [
+              1
+            ]
+          },
+          {
+            "shared_cpu_list": "2",
+            "cpus": [
+              2
+            ]
+          },
+          {
+            "shared_cpu_list": "3",
+            "cpus": [
+              3
+            ]
+          }
+        ]
+      },
+      "L1i": {
+        "level": 1,
+        "type": "Instruction",
+        "size_bytes": 65536,
+        "line_size": 64,
+        "sharing": [
+          {
+            "shared_cpu_list": "0",
+            "cpus": [
+              0
+            ]
+          },
+          {
+            "shared_cpu_list": "1",
+            "cpus": [
+              1
+            ]
+          },
+          {
+            "shared_cpu_list": "2",
+            "cpus": [
+              2
+            ]
+          },
+          {
+            "shared_cpu_list": "3",
+            "cpus": [
+              3
+            ]
+          }
+        ]
+      },
+      "L2u": {
+        "level": 2,
+        "type": "Unified",
+        "size_bytes": 3145728,
+        "line_size": 64,
+        "sharing": [
+          {
+            "shared_cpu_list": "0",
+            "cpus": [
+              0
+            ]
+          },
+          {
+            "shared_cpu_list": "1",
+            "cpus": [
+              1
+            ]
+          },
+          {
+            "shared_cpu_list": "2",
+            "cpus": [
+              2
+            ]
+          },
+          {
+            "shared_cpu_list": "3",
+            "cpus": [
+              3
+            ]
+          }
+        ]
+      },
+      "L3u": {
+        "level": 3,
+        "type": "Unified",
+        "size_bytes": 100663296,
+        "line_size": 64,
+        "sharing": [
+          {
+            "shared_cpu_list": "0-3",
+            "cpus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    }
   },
   "perf": {
-    "available": false,
-    "reason": "perf binary was not found on PATH"
+    "available": true,
+    "reason": ""
   },
   "procfs": {
-    "available": false,
-    "reason": "/proc/stat or /proc/self/status is not readable on this host"
+    "available": true,
+    "reason": null
   }
 }

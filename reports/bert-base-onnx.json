@@ -1,0 +1,6167 @@
+{
+  "schema_version": 1,
+  "run_id": "run-20261224-181248-onnx-bert-base",
+  "backend": "onnx",
+  "model": "bert-base",
+  "config": {
+    "model": "bert-base",
+    "backend": "onnx",
+    "batch_size": 1,
+    "iterations": 30,
+    "warmup": 5,
+    "threads": 0,
+    "output_dir": "out",
+    "seed": 42,
+    "bf16": false,
+    "effective_threads": 4
+  },
+  "environment": {
+    "timestamp_utc": "2026-12-24T18:12:48.127265+00:00",
+    "hostname": "runnervm0bzw9",
+    "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+    "python_version": "3.12.16",
+    "python_executable": "/opt/hostedtoolcache/Python/3.12.16/arm64/bin/python",
+    "cpu_count": 4,
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "onnxruntime": "1.31.0",
+      "psutil": "7.2.2",
+      "numpy": "2.4.6"
+    },
+    "variables": {
+      "OMP_NUM_THREADS": "4"
+    }
+  },
+  "layers": [
+    {
+      "name": "/layers.3/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.376533,
+      "total_ms": 101.296,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.6292
+    },
+    {
+      "name": "/layers.0/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.3723,
+      "total_ms": 101.169,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.6259
+    },
+    {
+      "name": "/layers.5/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.348233,
+      "total_ms": 100.447,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.6072
+    },
+    {
+      "name": "/layers.5/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.306367,
+      "total_ms": 99.191,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.5746
+    },
+    {
+      "name": "/layers.9/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.293267,
+      "total_ms": 98.798,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.5644
+    },
+    {
+      "name": "/layers.2/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.260133,
+      "total_ms": 97.804,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.5386
+    },
+    {
+      "name": "/layers.11/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.2547,
+      "total_ms": 97.641,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.5344
+    },
+    {
+      "name": "/layers.10/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.238,
+      "total_ms": 97.14,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.5214
+    },
+    {
+      "name": "/layers.3/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.224767,
+      "total_ms": 96.743,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.5111
+    },
+    {
+      "name": "/layers.8/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.222733,
+      "total_ms": 96.682,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.5095
+    },
+    {
+      "name": "/layers.2/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.2125,
+      "total_ms": 96.375,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.5015
+    },
+    {
+      "name": "/layers.6/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.21,
+      "total_ms": 96.3,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4996
+    },
+    {
+      "name": "/layers.0/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.200867,
+      "total_ms": 96.026,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4925
+    },
+    {
+      "name": "/layers.1/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.192667,
+      "total_ms": 95.78,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4861
+    },
+    {
+      "name": "/layers.10/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.192033,
+      "total_ms": 95.761,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4856
+    },
+    {
+      "name": "/layers.4/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.191233,
+      "total_ms": 95.737,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.485
+    },
+    {
+      "name": "/layers.7/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.1895,
+      "total_ms": 95.685,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4836
+    },
+    {
+      "name": "/layers.9/expand/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.1762,
+      "total_ms": 95.286,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4732
+    },
+    {
+      "name": "/layers.6/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.175733,
+      "total_ms": 95.272,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4729
+    },
+    {
+      "name": "/layers.7/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.174433,
+      "total_ms": 95.233,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4719
+    },
+    {
+      "name": "/layers.1/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.172033,
+      "total_ms": 95.161,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.47
+    },
+    {
+      "name": "/layers.8/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.1569,
+      "total_ms": 94.707,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4582
+    },
+    {
+      "name": "/layers.11/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.154733,
+      "total_ms": 94.642,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4565
+    },
+    {
+      "name": "/layers.4/shrink/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 3.150033,
+      "total_ms": 94.501,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4529
+    },
+    {
+      "name": "/layers.9/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.905667,
+      "total_ms": 27.17,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.7052
+    },
+    {
+      "name": "/layers.10/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8659,
+      "total_ms": 25.977,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6743
+    },
+    {
+      "name": "/layers.4/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8503,
+      "total_ms": 25.509,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6621
+    },
+    {
+      "name": "/layers.4/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.835633,
+      "total_ms": 25.069,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6507
+    },
+    {
+      "name": "/layers.9/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8263,
+      "total_ms": 24.789,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6434
+    },
+    {
+      "name": "/layers.7/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.825233,
+      "total_ms": 24.757,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6426
+    },
+    {
+      "name": "/layers.2/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8252,
+      "total_ms": 24.756,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6426
+    },
+    {
+      "name": "/layers.10/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8249,
+      "total_ms": 24.747,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6423
+    },
+    {
+      "name": "/layers.10/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8168,
+      "total_ms": 24.504,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.636
+    },
+    {
+      "name": "/layers.8/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8163,
+      "total_ms": 24.489,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6356
+    },
+    {
+      "name": "/layers.1/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.815633,
+      "total_ms": 24.469,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6351
+    },
+    {
+      "name": "/layers.10/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.814767,
+      "total_ms": 24.443,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6344
+    },
+    {
+      "name": "/layers.5/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.814,
+      "total_ms": 24.42,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6338
+    },
+    {
+      "name": "/layers.2/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.813933,
+      "total_ms": 24.418,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6338
+    },
+    {
+      "name": "/layers.8/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.813233,
+      "total_ms": 24.397,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6332
+    },
+    {
+      "name": "/layers.3/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8113,
+      "total_ms": 24.339,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6317
+    },
+    {
+      "name": "/layers.8/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.811,
+      "total_ms": 24.33,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6315
+    },
+    {
+      "name": "/layers.6/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.810933,
+      "total_ms": 24.328,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6315
+    },
+    {
+      "name": "/layers.7/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.810933,
+      "total_ms": 24.328,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6315
+    },
+    {
+      "name": "/layers.0/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8107,
+      "total_ms": 24.321,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6313
+    },
+    {
+      "name": "/layers.3/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8097,
+      "total_ms": 24.291,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6305
+    },
+    {
+      "name": "/layers.1/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.809633,
+      "total_ms": 24.289,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6304
+    },
+    {
+      "name": "/layers.1/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.809467,
+      "total_ms": 24.284,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6303
+    },
+    {
+      "name": "/layers.4/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.808733,
+      "total_ms": 24.262,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6297
+    },
+    {
+      "name": "/layers.6/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.808467,
+      "total_ms": 24.254,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6295
+    },
+    {
+      "name": "/layers.3/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.808433,
+      "total_ms": 24.253,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6295
+    },
+    {
+      "name": "/layers.4/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.808133,
+      "total_ms": 24.244,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6293
+    },
+    {
+      "name": "/layers.5/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.807867,
+      "total_ms": 24.236,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6291
+    },
+    {
+      "name": "/layers.0/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8073,
+      "total_ms": 24.219,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6286
+    },
+    {
+      "name": "/layers.3/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8072,
+      "total_ms": 24.216,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6286
+    },
+    {
+      "name": "/layers.11/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8072,
+      "total_ms": 24.216,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6286
+    },
+    {
+      "name": "/layers.9/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8071,
+      "total_ms": 24.213,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6285
+    },
+    {
+      "name": "/layers.8/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.806767,
+      "total_ms": 24.203,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6282
+    },
+    {
+      "name": "/layers.11/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8063,
+      "total_ms": 24.189,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6279
+    },
+    {
+      "name": "/layers.11/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.805033,
+      "total_ms": 24.151,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6269
+    },
+    {
+      "name": "/layers.5/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8049,
+      "total_ms": 24.147,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6268
+    },
+    {
+      "name": "/layers.6/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8049,
+      "total_ms": 24.147,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6268
+    },
+    {
+      "name": "/layers.9/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.804667,
+      "total_ms": 24.14,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6266
+    },
+    {
+      "name": "/layers.0/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8046,
+      "total_ms": 24.138,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6265
+    },
+    {
+      "name": "/layers.2/query/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.803867,
+      "total_ms": 24.116,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.626
+    },
+    {
+      "name": "/layers.7/value/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.803567,
+      "total_ms": 24.107,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6257
+    },
+    {
+      "name": "/layers.11/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.803533,
+      "total_ms": 24.106,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6257
+    },
+    {
+      "name": "/layers.1/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.803167,
+      "total_ms": 24.095,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6254
+    },
+    {
+      "name": "/layers.5/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.802767,
+      "total_ms": 24.083,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6251
+    },
+    {
+      "name": "/layers.7/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.802167,
+      "total_ms": 24.065,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6246
+    },
+    {
+      "name": "/layers.2/output/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.8016,
+      "total_ms": 24.048,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6242
+    },
+    {
+      "name": "/layers.6/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.801033,
+      "total_ms": 24.031,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6237
+    },
+    {
+      "name": "/layers.0/key/MatMul/MatMulAddFusion",
+      "op_type": "Gemm",
+      "mean_ms": 0.7994,
+      "total_ms": 23.982,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6225
+    },
+    {
+      "name": "Gelu_token_148",
+      "op_type": "Gelu",
+      "mean_ms": 0.2728,
+      "total_ms": 8.184,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2124
+    },
+    {
+      "name": "Gelu_token_142",
+      "op_type": "Gelu",
+      "mean_ms": 0.2703,
+      "total_ms": 8.109,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2105
+    },
+    {
+      "name": "Gelu_token_139",
+      "op_type": "Gelu",
+      "mean_ms": 0.2702,
+      "total_ms": 8.106,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2104
+    },
+    {
+      "name": "Gelu_token_147",
+      "op_type": "Gelu",
+      "mean_ms": 0.2678,
+      "total_ms": 8.034,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2085
+    },
+    {
+      "name": "Gelu_token_138",
+      "op_type": "Gelu",
+      "mean_ms": 0.2635,
+      "total_ms": 7.905,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2052
+    },
+    {
+      "name": "Gelu",
+      "op_type": "Gelu",
+      "mean_ms": 0.263433,
+      "total_ms": 7.903,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2051
+    },
+    {
+      "name": "Gelu_token_146",
+      "op_type": "Gelu",
+      "mean_ms": 0.2631,
+      "total_ms": 7.893,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2049
+    },
+    {
+      "name": "Gelu_token_144",
+      "op_type": "Gelu",
+      "mean_ms": 0.262833,
+      "total_ms": 7.885,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2047
+    },
+    {
+      "name": "Gelu_token_140",
+      "op_type": "Gelu",
+      "mean_ms": 0.261833,
+      "total_ms": 7.855,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2039
+    },
+    {
+      "name": "Gelu_token_143",
+      "op_type": "Gelu",
+      "mean_ms": 0.261767,
+      "total_ms": 7.853,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2038
+    },
+    {
+      "name": "Gelu_token_145",
+      "op_type": "Gelu",
+      "mean_ms": 0.261333,
+      "total_ms": 7.84,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2035
+    },
+    {
+      "name": "Gelu_token_141",
+      "op_type": "Gelu",
+      "mean_ms": 0.261233,
+      "total_ms": 7.837,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.2034
+    },
+    {
+      "name": "/layers.9/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.154833,
+      "total_ms": 4.645,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1206
+    },
+    {
+      "name": "/layers.2/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.151067,
+      "total_ms": 4.532,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1176
+    },
+    {
+      "name": "/layers.1/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.150233,
+      "total_ms": 4.507,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.117
+    },
+    {
+      "name": "/layers.8/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.1482,
+      "total_ms": 4.446,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1154
+    },
+    {
+      "name": "/layers.11/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.147133,
+      "total_ms": 4.414,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1146
+    },
+    {
+      "name": "/layers.6/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.146433,
+      "total_ms": 4.393,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.114
+    },
+    {
+      "name": "/layers.3/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.1464,
+      "total_ms": 4.392,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.114
+    },
+    {
+      "name": "/layers.6/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.146133,
+      "total_ms": 4.384,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1138
+    },
+    {
+      "name": "/layers.0/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.1448,
+      "total_ms": 4.344,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1128
+    },
+    {
+      "name": "/layers.5/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.143867,
+      "total_ms": 4.316,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.112
+    },
+    {
+      "name": "/layers.4/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.143667,
+      "total_ms": 4.31,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1119
+    },
+    {
+      "name": "/layers.7/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.1434,
+      "total_ms": 4.302,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1117
+    },
+    {
+      "name": "/layers.10/MatMul/MatMulScaleFusion/",
+      "op_type": "FusedMatMul",
+      "mean_ms": 0.1429,
+      "total_ms": 4.287,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1113
+    },
+    {
+      "name": "/layers.7/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.141933,
+      "total_ms": 4.258,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1105
+    },
+    {
+      "name": "/layers.8/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.1414,
+      "total_ms": 4.242,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1101
+    },
+    {
+      "name": "/layers.0/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.1406,
+      "total_ms": 4.218,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1095
+    },
+    {
+      "name": "/layers.5/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.1406,
+      "total_ms": 4.218,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1095
+    },
+    {
+      "name": "/layers.9/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.140433,
+      "total_ms": 4.213,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1094
+    },
+    {
+      "name": "/layers.11/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.140233,
+      "total_ms": 4.207,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1092
+    },
+    {
+      "name": "/layers.3/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.139567,
+      "total_ms": 4.187,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1087
+    },
+    {
+      "name": "/layers.1/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.139267,
+      "total_ms": 4.178,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1084
+    },
+    {
+      "name": "/layers.10/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.139133,
+      "total_ms": 4.174,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1083
+    },
+    {
+      "name": "/layers.2/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.1391,
+      "total_ms": 4.173,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1083
+    },
+    {
+      "name": "/layers.4/MatMul_1",
+      "op_type": "MatMul",
+      "mean_ms": 0.139033,
+      "total_ms": 4.171,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1083
+    },
+    {
+      "name": "SkipLayerNormalization_token_446",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.130933,
+      "total_ms": 3.928,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.102
+    },
+    {
+      "name": "/norm/LayerNormalization",
+      "op_type": "LayerNormalization",
+      "mean_ms": 0.1307,
+      "total_ms": 3.921,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1018
+    },
+    {
+      "name": "SkipLayerNormalization_token_437",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.129933,
+      "total_ms": 3.898,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1012
+    },
+    {
+      "name": "SkipLayerNormalization_token_441",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.128467,
+      "total_ms": 3.854,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1
+    },
+    {
+      "name": "SkipLayerNormalization_token_439",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1284,
+      "total_ms": 3.852,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1
+    },
+    {
+      "name": "SkipLayerNormalization_token_452",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1281,
+      "total_ms": 3.843,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0997
+    },
+    {
+      "name": "SkipLayerNormalization_token_444",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.127933,
+      "total_ms": 3.838,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0996
+    },
+    {
+      "name": "SkipLayerNormalization_token_442",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1278,
+      "total_ms": 3.834,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0995
+    },
+    {
+      "name": "SkipLayerNormalization_token_447",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1277,
+      "total_ms": 3.831,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0994
+    },
+    {
+      "name": "SkipLayerNormalization",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.127467,
+      "total_ms": 3.824,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0993
+    },
+    {
+      "name": "SkipLayerNormalization_token_455",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1268,
+      "total_ms": 3.804,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0987
+    },
+    {
+      "name": "SkipLayerNormalization_token_453",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1248,
+      "total_ms": 3.744,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0972
+    },
+    {
+      "name": "SkipLayerNormalization_token_449",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.124633,
+      "total_ms": 3.739,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.097
+    },
+    {
+      "name": "SkipLayerNormalization_token_457",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.124633,
+      "total_ms": 3.739,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.097
+    },
+    {
+      "name": "SkipLayerNormalization_token_445",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.124167,
+      "total_ms": 3.725,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0967
+    },
+    {
+      "name": "SkipLayerNormalization_token_459",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.123933,
+      "total_ms": 3.718,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0965
+    },
+    {
+      "name": "SkipLayerNormalization_token_451",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.123833,
+      "total_ms": 3.715,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0964
+    },
+    {
+      "name": "SkipLayerNormalization_token_438",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.123267,
+      "total_ms": 3.698,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.096
+    },
+    {
+      "name": "SkipLayerNormalization_token_443",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1232,
+      "total_ms": 3.696,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0959
+    },
+    {
+      "name": "SkipLayerNormalization_token_458",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1225,
+      "total_ms": 3.675,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0954
+    },
+    {
+      "name": "SkipLayerNormalization_token_440",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.122367,
+      "total_ms": 3.671,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0953
+    },
+    {
+      "name": "SkipLayerNormalization_token_448",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.122333,
+      "total_ms": 3.67,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0953
+    },
+    {
+      "name": "SkipLayerNormalization_token_456",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.121933,
+      "total_ms": 3.658,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0949
+    },
+    {
+      "name": "SkipLayerNormalization_token_450",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.1219,
+      "total_ms": 3.657,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0949
+    },
+    {
+      "name": "SkipLayerNormalization_token_454",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 0.121367,
+      "total_ms": 3.641,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0945
+    },
+    {
+      "name": "/layers.4/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.057233,
+      "total_ms": 1.717,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0446
+    },
+    {
+      "name": "/layers.2/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.052467,
+      "total_ms": 1.574,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0409
+    },
+    {
+      "name": "/layers.9/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.0524,
+      "total_ms": 1.572,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0408
+    },
+    {
+      "name": "/layers.10/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.051633,
+      "total_ms": 1.549,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0402
+    },
+    {
+      "name": "/layers.5/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.051367,
+      "total_ms": 1.541,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.04
+    },
+    {
+      "name": "/layers.6/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.051167,
+      "total_ms": 1.535,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0398
+    },
+    {
+      "name": "/layers.3/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.051133,
+      "total_ms": 1.534,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0398
+    },
+    {
+      "name": "/layers.8/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.051133,
+      "total_ms": 1.534,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0398
+    },
+    {
+      "name": "/layers.0/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.051067,
+      "total_ms": 1.532,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0398
+    },
+    {
+      "name": "/layers.1/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.050867,
+      "total_ms": 1.526,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0396
+    },
+    {
+      "name": "/layers.7/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.0506,
+      "total_ms": 1.518,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0394
+    },
+    {
+      "name": "/layers.11/Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.050467,
+      "total_ms": 1.514,
+      "calls": 30,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0393
+    },
+    {
+      "name": "fused /pooler/Gemm",
+      "op_type": "FusedGemm",
+      "mean_ms": 0.040667,
+      "total_ms": 1.22,
+      "calls": 30,
+      "output_bytes": 3072,
+      "self_memory_bytes": 348788608,
+      "percent_of_total": 0.0317
+    },
+    {
+      "name": "/tokens/Gather",
+      "op_type": "Gather",
+      "mean_ms": 0.025567,
+      "total_ms": 0.767,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0199
+    },
+    {
+      "name": "/layers.8/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.0239,
+      "total_ms": 0.717,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0186
+    },
+    {
+      "name": "/layers.7/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.017067,
+      "total_ms": 0.512,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0133
+    },
+    {
+      "name": "/layers.6/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.016933,
+      "total_ms": 0.508,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0132
+    },
+    {
+      "name": "/layers.1/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.016867,
+      "total_ms": 0.506,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0131
+    },
+    {
+      "name": "/layers.0/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.0167,
+      "total_ms": 0.501,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.013
+    },
+    {
+      "name": "/layers.2/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.016667,
+      "total_ms": 0.5,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.013
+    },
+    {
+      "name": "/layers.9/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.0166,
+      "total_ms": 0.498,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0129
+    },
+    {
+      "name": "/layers.11/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.016333,
+      "total_ms": 0.49,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0127
+    },
+    {
+      "name": "/layers.5/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.0163,
+      "total_ms": 0.489,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0127
+    },
+    {
+      "name": "/layers.4/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.016267,
+      "total_ms": 0.488,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0127
+    },
+    {
+      "name": "/layers.3/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.015933,
+      "total_ms": 0.478,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0124
+    },
+    {
+      "name": "/layers.10/Transpose_2",
+      "op_type": "Transpose",
+      "mean_ms": 0.015633,
+      "total_ms": 0.469,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0122
+    },
+    {
+      "name": "/Add",
+      "op_type": "Add",
+      "mean_ms": 0.015467,
+      "total_ms": 0.464,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.012
+    },
+    {
+      "name": "/layers.0/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011933,
+      "total_ms": 0.358,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0093
+    },
+    {
+      "name": "/layers.7/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011333,
+      "total_ms": 0.34,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0088
+    },
+    {
+      "name": "/layers.5/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011267,
+      "total_ms": 0.338,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0088
+    },
+    {
+      "name": "/layers.10/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011267,
+      "total_ms": 0.338,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0088
+    },
+    {
+      "name": "/layers.8/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.011233,
+      "total_ms": 0.337,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0087
+    },
+    {
+      "name": "/layers.4/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.0112,
+      "total_ms": 0.336,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0087
+    },
+    {
+      "name": "/layers.2/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011133,
+      "total_ms": 0.334,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0087
+    },
+    {
+      "name": "/layers.3/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.0111,
+      "total_ms": 0.333,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0086
+    },
+    {
+      "name": "/layers.1/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011033,
+      "total_ms": 0.331,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0086
+    },
+    {
+      "name": "/layers.9/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011033,
+      "total_ms": 0.331,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0086
+    },
+    {
+      "name": "/layers.6/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011,
+      "total_ms": 0.33,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0086
+    },
+    {
+      "name": "/layers.11/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.011,
+      "total_ms": 0.33,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0086
+    },
+    {
+      "name": "/layers.9/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010967,
+      "total_ms": 0.329,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0085
+    },
+    {
+      "name": "/layers.5/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010767,
+      "total_ms": 0.323,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0084
+    },
+    {
+      "name": "/layers.8/Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.010733,
+      "total_ms": 0.322,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0084
+    },
+    {
+      "name": "/layers.7/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010567,
+      "total_ms": 0.317,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0082
+    },
+    {
+      "name": "/layers.10/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010567,
+      "total_ms": 0.317,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0082
+    },
+    {
+      "name": "/layers.3/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010467,
+      "total_ms": 0.314,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0082
+    },
+    {
+      "name": "/layers.9/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010433,
+      "total_ms": 0.313,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0081
+    },
+    {
+      "name": "/layers.11/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010433,
+      "total_ms": 0.313,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0081
+    },
+    {
+      "name": "/layers.4/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.0104,
+      "total_ms": 0.312,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0081
+    },
+    {
+      "name": "/layers.1/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010367,
+      "total_ms": 0.311,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0081
+    },
+    {
+      "name": "/layers.2/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010367,
+      "total_ms": 0.311,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0081
+    },
+    {
+      "name": "/layers.6/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010367,
+      "total_ms": 0.311,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0081
+    },
+    {
+      "name": "/layers.0/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.0103,
+      "total_ms": 0.309,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.008
+    },
+    {
+      "name": "/layers.4/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.0103,
+      "total_ms": 0.309,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.008
+    },
+    {
+      "name": "/layers.10/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010233,
+      "total_ms": 0.307,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.008
+    },
+    {
+      "name": "/layers.3/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.0102,
+      "total_ms": 0.306,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0079
+    },
+    {
+      "name": "/layers.6/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.0102,
+      "total_ms": 0.306,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0079
+    },
+    {
+      "name": "/layers.0/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010167,
+      "total_ms": 0.305,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0079
+    },
+    {
+      "name": "/layers.1/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010167,
+      "total_ms": 0.305,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0079
+    },
+    {
+      "name": "/layers.2/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010133,
+      "total_ms": 0.304,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0079
+    },
+    {
+      "name": "/layers.7/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010133,
+      "total_ms": 0.304,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0079
+    },
+    {
+      "name": "/layers.11/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010067,
+      "total_ms": 0.302,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0078
+    },
+    {
+      "name": "/layers.5/Transpose_1",
+      "op_type": "Transpose",
+      "mean_ms": 0.010033,
+      "total_ms": 0.301,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0078
+    },
+    {
+      "name": "/layers.8/Transpose_3",
+      "op_type": "Transpose",
+      "mean_ms": 0.010033,
+      "total_ms": 0.301,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0078
+    },
+    {
+      "name": "/Gather",
+      "op_type": "Gather",
+      "mean_ms": 0.006267,
+      "total_ms": 0.188,
+      "calls": 30,
+      "output_bytes": 3072,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0049
+    },
+    {
+      "name": "gemm_output_reshape_token_71",
+      "op_type": "Reshape",
+      "mean_ms": 0.005967,
+      "total_ms": 0.179,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0046
+    },
+    {
+      "name": "gemm_output_reshape_token_59",
+      "op_type": "Reshape",
+      "mean_ms": 0.005833,
+      "total_ms": 0.175,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0045
+    },
+    {
+      "name": "gemm_output_reshape_token_47",
+      "op_type": "Reshape",
+      "mean_ms": 0.0058,
+      "total_ms": 0.174,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0045
+    },
+    {
+      "name": "gemm_output_reshape_token_11",
+      "op_type": "Reshape",
+      "mean_ms": 0.005733,
+      "total_ms": 0.172,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0045
+    },
+    {
+      "name": "gemm_output_reshape_token_137",
+      "op_type": "Reshape",
+      "mean_ms": 0.005633,
+      "total_ms": 0.169,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0044
+    },
+    {
+      "name": "gemm_output_reshape_token_83",
+      "op_type": "Reshape",
+      "mean_ms": 0.0056,
+      "total_ms": 0.168,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0044
+    },
+    {
+      "name": "gemm_output_reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.0055,
+      "total_ms": 0.165,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0043
+    },
+    {
+      "name": "gemm_output_reshape_token_35",
+      "op_type": "Reshape",
+      "mean_ms": 0.0055,
+      "total_ms": 0.165,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0043
+    },
+    {
+      "name": "gemm_output_reshape_token_95",
+      "op_type": "Reshape",
+      "mean_ms": 0.0055,
+      "total_ms": 0.165,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0043
+    },
+    {
+      "name": "gemm_output_reshape_token_131",
+      "op_type": "Reshape",
+      "mean_ms": 0.0055,
+      "total_ms": 0.165,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0043
+    },
+    {
+      "name": "gemm_output_reshape_token_23",
+      "op_type": "Reshape",
+      "mean_ms": 0.005467,
+      "total_ms": 0.164,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0043
+    },
+    {
+      "name": "gemm_output_reshape_token_53",
+      "op_type": "Reshape",
+      "mean_ms": 0.005467,
+      "total_ms": 0.164,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0043
+    },
+    {
+      "name": "gemm_output_reshape_token_107",
+      "op_type": "Reshape",
+      "mean_ms": 0.005467,
+      "total_ms": 0.164,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0043
+    },
+    {
+      "name": "gemm_output_reshape_token_5",
+      "op_type": "Reshape",
+      "mean_ms": 0.0054,
+      "total_ms": 0.162,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0042
+    },
+    {
+      "name": "gemm_output_reshape_token_113",
+      "op_type": "Reshape",
+      "mean_ms": 0.0054,
+      "total_ms": 0.162,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0042
+    },
+    {
+      "name": "gemm_output_reshape_token_41",
+      "op_type": "Reshape",
+      "mean_ms": 0.005367,
+      "total_ms": 0.161,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0042
+    },
+    {
+      "name": "gemm_output_reshape_token_125",
+      "op_type": "Reshape",
+      "mean_ms": 0.005367,
+      "total_ms": 0.161,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0042
+    },
+    {
+      "name": "gemm_output_reshape_token_29",
+      "op_type": "Reshape",
+      "mean_ms": 0.005333,
+      "total_ms": 0.16,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0042
+    },
+    {
+      "name": "gemm_output_reshape_token_77",
+      "op_type": "Reshape",
+      "mean_ms": 0.005333,
+      "total_ms": 0.16,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0042
+    },
+    {
+      "name": "gemm_output_reshape_token_101",
+      "op_type": "Reshape",
+      "mean_ms": 0.005333,
+      "total_ms": 0.16,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0042
+    },
+    {
+      "name": "gemm_output_reshape_token_119",
+      "op_type": "Reshape",
+      "mean_ms": 0.005333,
+      "total_ms": 0.16,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0042
+    },
+    {
+      "name": "gemm_output_reshape_token_17",
+      "op_type": "Reshape",
+      "mean_ms": 0.0053,
+      "total_ms": 0.159,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0041
+    },
+    {
+      "name": "gemm_output_reshape_token_65",
+      "op_type": "Reshape",
+      "mean_ms": 0.005233,
+      "total_ms": 0.157,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0041
+    },
+    {
+      "name": "gemm_input_reshape_token_32",
+      "op_type": "Reshape",
+      "mean_ms": 0.0052,
+      "total_ms": 0.156,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.004
+    },
+    {
+      "name": "gemm_output_reshape_token_178",
+      "op_type": "Reshape",
+      "mean_ms": 0.005133,
+      "total_ms": 0.154,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.004
+    },
+    {
+      "name": "gemm_output_reshape_token_89",
+      "op_type": "Reshape",
+      "mean_ms": 0.005133,
+      "total_ms": 0.154,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.004
+    },
+    {
+      "name": "gemm_output_reshape_token_166",
+      "op_type": "Reshape",
+      "mean_ms": 0.004933,
+      "total_ms": 0.148,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0038
+    },
+    {
+      "name": "gemm_output_reshape_token_172",
+      "op_type": "Reshape",
+      "mean_ms": 0.004933,
+      "total_ms": 0.148,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0038
+    },
+    {
+      "name": "gemm_input_reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.004933,
+      "total_ms": 0.148,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0038
+    },
+    {
+      "name": "gemm_input_reshape_token_175",
+      "op_type": "Reshape",
+      "mean_ms": 0.004933,
+      "total_ms": 0.148,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0038
+    },
+    {
+      "name": "gemm_input_reshape_token_14",
+      "op_type": "Reshape",
+      "mean_ms": 0.004933,
+      "total_ms": 0.148,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0038
+    },
+    {
+      "name": "gemm_output_reshape_token_160",
+      "op_type": "Reshape",
+      "mean_ms": 0.004867,
+      "total_ms": 0.146,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0038
+    },
+    {
+      "name": "gemm_input_reshape_token_50",
+      "op_type": "Reshape",
+      "mean_ms": 0.004867,
+      "total_ms": 0.146,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0038
+    },
+    {
+      "name": "gemm_input_reshape_token_98",
+      "op_type": "Reshape",
+      "mean_ms": 0.004833,
+      "total_ms": 0.145,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0038
+    },
+    {
+      "name": "gemm_output_reshape_token_154",
+      "op_type": "Reshape",
+      "mean_ms": 0.004767,
+      "total_ms": 0.143,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "gemm_input_reshape_token_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.004767,
+      "total_ms": 0.143,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "gemm_input_reshape_token_8",
+      "op_type": "Reshape",
+      "mean_ms": 0.004767,
+      "total_ms": 0.143,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "gemm_input_reshape_token_86",
+      "op_type": "Reshape",
+      "mean_ms": 0.004767,
+      "total_ms": 0.143,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "gemm_input_reshape_token_116",
+      "op_type": "Reshape",
+      "mean_ms": 0.004767,
+      "total_ms": 0.143,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "gemm_input_reshape_token_199",
+      "op_type": "Reshape",
+      "mean_ms": 0.004733,
+      "total_ms": 0.142,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "gemm_output_reshape_token_196",
+      "op_type": "Reshape",
+      "mean_ms": 0.0047,
+      "total_ms": 0.141,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "/layers.2/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.0047,
+      "total_ms": 0.141,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "gemm_input_reshape_token_38",
+      "op_type": "Reshape",
+      "mean_ms": 0.0047,
+      "total_ms": 0.141,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0037
+    },
+    {
+      "name": "gemm_output_reshape_token_184",
+      "op_type": "Reshape",
+      "mean_ms": 0.004667,
+      "total_ms": 0.14,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0036
+    },
+    {
+      "name": "gemm_input_reshape_token_26",
+      "op_type": "Reshape",
+      "mean_ms": 0.004633,
+      "total_ms": 0.139,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0036
+    },
+    {
+      "name": "gemm_input_reshape_token_20",
+      "op_type": "Reshape",
+      "mean_ms": 0.0046,
+      "total_ms": 0.138,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0036
+    },
+    {
+      "name": "gemm_input_reshape_token_247",
+      "op_type": "Reshape",
+      "mean_ms": 0.0046,
+      "total_ms": 0.138,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0036
+    },
+    {
+      "name": "gemm_input_reshape_token_74",
+      "op_type": "Reshape",
+      "mean_ms": 0.0046,
+      "total_ms": 0.138,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0036
+    },
+    {
+      "name": "gemm_output_reshape_token_412",
+      "op_type": "Reshape",
+      "mean_ms": 0.0046,
+      "total_ms": 0.138,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0036
+    },
+    {
+      "name": "gemm_input_reshape_token_223",
+      "op_type": "Reshape",
+      "mean_ms": 0.004567,
+      "total_ms": 0.137,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0036
+    },
+    {
+      "name": "/layers.3/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.004567,
+      "total_ms": 0.137,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0036
+    },
+    {
+      "name": "gemm_output_reshape_token_220",
+      "op_type": "Reshape",
+      "mean_ms": 0.004533,
+      "total_ms": 0.136,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_input_reshape_token_343",
+      "op_type": "Reshape",
+      "mean_ms": 0.0045,
+      "total_ms": 0.135,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_input_reshape_token_44",
+      "op_type": "Reshape",
+      "mean_ms": 0.004467,
+      "total_ms": 0.134,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_input_reshape_token_271",
+      "op_type": "Reshape",
+      "mean_ms": 0.004467,
+      "total_ms": 0.134,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_input_reshape_token_295",
+      "op_type": "Reshape",
+      "mean_ms": 0.004467,
+      "total_ms": 0.134,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_input_reshape_token_415",
+      "op_type": "Reshape",
+      "mean_ms": 0.004467,
+      "total_ms": 0.134,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_input_reshape_token_134",
+      "op_type": "Reshape",
+      "mean_ms": 0.004467,
+      "total_ms": 0.134,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "/layers.1/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.004433,
+      "total_ms": 0.133,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_output_reshape_token_190",
+      "op_type": "Reshape",
+      "mean_ms": 0.004433,
+      "total_ms": 0.133,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "/layers.2/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.004433,
+      "total_ms": 0.133,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_input_reshape_token_68",
+      "op_type": "Reshape",
+      "mean_ms": 0.004433,
+      "total_ms": 0.133,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_input_reshape_token_319",
+      "op_type": "Reshape",
+      "mean_ms": 0.004433,
+      "total_ms": 0.133,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0035
+    },
+    {
+      "name": "gemm_output_reshape_token_202",
+      "op_type": "Reshape",
+      "mean_ms": 0.0044,
+      "total_ms": 0.132,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0034
+    },
+    {
+      "name": "gemm_input_reshape_token_367",
+      "op_type": "Reshape",
+      "mean_ms": 0.0044,
+      "total_ms": 0.132,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0034
+    },
+    {
+      "name": "gemm_output_reshape_token_388",
+      "op_type": "Reshape",
+      "mean_ms": 0.0044,
+      "total_ms": 0.132,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0034
+    },
+    {
+      "name": "gemm_input_reshape_token_409",
+      "op_type": "Reshape",
+      "mean_ms": 0.0044,
+      "total_ms": 0.132,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0034
+    },
+    {
+      "name": "gemm_output_reshape_token_214",
+      "op_type": "Reshape",
+      "mean_ms": 0.004367,
+      "total_ms": 0.131,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0034
+    },
+    {
+      "name": "gemm_output_reshape_token_286",
+      "op_type": "Reshape",
+      "mean_ms": 0.004367,
+      "total_ms": 0.131,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0034
+    },
+    {
+      "name": "gemm_output_reshape_token_334",
+      "op_type": "Reshape",
+      "mean_ms": 0.004367,
+      "total_ms": 0.131,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0034
+    },
+    {
+      "name": "gemm_input_reshape_token_92",
+      "op_type": "Reshape",
+      "mean_ms": 0.004333,
+      "total_ms": 0.13,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0034
+    },
+    {
+      "name": "gemm_input_reshape_token_187",
+      "op_type": "Reshape",
+      "mean_ms": 0.0043,
+      "total_ms": 0.129,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_259",
+      "op_type": "Reshape",
+      "mean_ms": 0.0043,
+      "total_ms": 0.129,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_292",
+      "op_type": "Reshape",
+      "mean_ms": 0.0043,
+      "total_ms": 0.129,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_128",
+      "op_type": "Reshape",
+      "mean_ms": 0.0043,
+      "total_ms": 0.129,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "/layers.0/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.004267,
+      "total_ms": 0.128,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "/layers.1/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.004267,
+      "total_ms": 0.128,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_274",
+      "op_type": "Reshape",
+      "mean_ms": 0.004267,
+      "total_ms": 0.128,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_62",
+      "op_type": "Reshape",
+      "mean_ms": 0.004267,
+      "total_ms": 0.128,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_307",
+      "op_type": "Reshape",
+      "mean_ms": 0.004267,
+      "total_ms": 0.128,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_340",
+      "op_type": "Reshape",
+      "mean_ms": 0.004267,
+      "total_ms": 0.128,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_382",
+      "op_type": "Reshape",
+      "mean_ms": 0.004267,
+      "total_ms": 0.128,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_211",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_268",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "/layers.6/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_322",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_358",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_370",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_394",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_122",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_436",
+      "op_type": "Reshape",
+      "mean_ms": 0.004233,
+      "total_ms": 0.127,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_232",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_244",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_256",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_265",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_304",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_346",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_110",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_391",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_400",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_418",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_output_reshape_token_430",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_433",
+      "op_type": "Reshape",
+      "mean_ms": 0.0042,
+      "total_ms": 0.126,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0033
+    },
+    {
+      "name": "gemm_input_reshape_token_151",
+      "op_type": "Reshape",
+      "mean_ms": 0.004167,
+      "total_ms": 0.125,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_208",
+      "op_type": "Reshape",
+      "mean_ms": 0.004167,
+      "total_ms": 0.125,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "/layers.4/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.004167,
+      "total_ms": 0.125,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_277",
+      "op_type": "Reshape",
+      "mean_ms": 0.004167,
+      "total_ms": 0.125,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_298",
+      "op_type": "Reshape",
+      "mean_ms": 0.004167,
+      "total_ms": 0.125,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_325",
+      "op_type": "Reshape",
+      "mean_ms": 0.004167,
+      "total_ms": 0.125,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_163",
+      "op_type": "Reshape",
+      "mean_ms": 0.004133,
+      "total_ms": 0.124,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_181",
+      "op_type": "Reshape",
+      "mean_ms": 0.004133,
+      "total_ms": 0.124,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_56",
+      "op_type": "Reshape",
+      "mean_ms": 0.004133,
+      "total_ms": 0.124,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_310",
+      "op_type": "Reshape",
+      "mean_ms": 0.004133,
+      "total_ms": 0.124,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_80",
+      "op_type": "Reshape",
+      "mean_ms": 0.004133,
+      "total_ms": 0.124,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_352",
+      "op_type": "Reshape",
+      "mean_ms": 0.004133,
+      "total_ms": 0.124,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_104",
+      "op_type": "Reshape",
+      "mean_ms": 0.004133,
+      "total_ms": 0.124,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_406",
+      "op_type": "Reshape",
+      "mean_ms": 0.004133,
+      "total_ms": 0.124,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_157",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_193",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_217",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_226",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_229",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_250",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_262",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_280",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_316",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_337",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_373",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_376",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_421",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_424",
+      "op_type": "Reshape",
+      "mean_ms": 0.0041,
+      "total_ms": 0.123,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_205",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "/layers.2/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_235",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_238",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_241",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_253",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "/layers.4/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_289",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_313",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "/layers.7/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_328",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_361",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_output_reshape_token_364",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "/layers.9/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "gemm_input_reshape_token_397",
+      "op_type": "Reshape",
+      "mean_ms": 0.004067,
+      "total_ms": 0.122,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0032
+    },
+    {
+      "name": "/layers.0/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.004033,
+      "total_ms": 0.121,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "gemm_input_reshape_token_169",
+      "op_type": "Reshape",
+      "mean_ms": 0.004033,
+      "total_ms": 0.121,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "gemm_input_reshape_token_301",
+      "op_type": "Reshape",
+      "mean_ms": 0.004033,
+      "total_ms": 0.121,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.0/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.004,
+      "total_ms": 0.12,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.5/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.004,
+      "total_ms": 0.12,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.7/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.004,
+      "total_ms": 0.12,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "gemm_input_reshape_token_349",
+      "op_type": "Reshape",
+      "mean_ms": 0.004,
+      "total_ms": 0.12,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "gemm_input_reshape_token_355",
+      "op_type": "Reshape",
+      "mean_ms": 0.004,
+      "total_ms": 0.12,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "gemm_input_reshape_token_385",
+      "op_type": "Reshape",
+      "mean_ms": 0.004,
+      "total_ms": 0.12,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.3/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.003967,
+      "total_ms": 0.119,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.3/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.003967,
+      "total_ms": 0.119,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.8/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.003967,
+      "total_ms": 0.119,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.9/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.003967,
+      "total_ms": 0.119,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "gemm_input_reshape_token_403",
+      "op_type": "Reshape",
+      "mean_ms": 0.003967,
+      "total_ms": 0.119,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.10/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.003967,
+      "total_ms": 0.119,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "gemm_input_reshape_token_427",
+      "op_type": "Reshape",
+      "mean_ms": 0.003967,
+      "total_ms": 0.119,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.11/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.003933,
+      "total_ms": 0.118,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0031
+    },
+    {
+      "name": "/layers.0/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.0039,
+      "total_ms": 0.117,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.003
+    },
+    {
+      "name": "/layers.11/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.003867,
+      "total_ms": 0.116,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.003
+    },
+    {
+      "name": "/layers.1/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.0038,
+      "total_ms": 0.114,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.003
+    },
+    {
+      "name": "/layers.2/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.0038,
+      "total_ms": 0.114,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.003
+    },
+    {
+      "name": "gemm_input_reshape_token_283",
+      "op_type": "Reshape",
+      "mean_ms": 0.0038,
+      "total_ms": 0.114,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.003
+    },
+    {
+      "name": "/layers.6/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.0038,
+      "total_ms": 0.114,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.003
+    },
+    {
+      "name": "/layers.8/Reshape_3",
+      "op_type": "Reshape",
+      "mean_ms": 0.003733,
+      "total_ms": 0.112,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0029
+    },
+    {
+      "name": "/layers.10/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.003733,
+      "total_ms": 0.112,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0029
+    },
+    {
+      "name": "/layers.1/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.0037,
+      "total_ms": 0.111,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0029
+    },
+    {
+      "name": "/layers.4/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.0037,
+      "total_ms": 0.111,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0029
+    },
+    {
+      "name": "/layers.6/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.0037,
+      "total_ms": 0.111,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0029
+    },
+    {
+      "name": "/layers.4/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003667,
+      "total_ms": 0.11,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0029
+    },
+    {
+      "name": "gemm_input_reshape_token_379",
+      "op_type": "Reshape",
+      "mean_ms": 0.003667,
+      "total_ms": 0.11,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0029
+    },
+    {
+      "name": "/layers.3/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003633,
+      "total_ms": 0.109,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0028
+    },
+    {
+      "name": "/layers.8/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003633,
+      "total_ms": 0.109,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0028
+    },
+    {
+      "name": "/layers.9/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.003633,
+      "total_ms": 0.109,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0028
+    },
+    {
+      "name": "/layers.10/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.003633,
+      "total_ms": 0.109,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0028
+    },
+    {
+      "name": "gemm_input_reshape_token_331",
+      "op_type": "Reshape",
+      "mean_ms": 0.003567,
+      "total_ms": 0.107,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0028
+    },
+    {
+      "name": "/layers.5/Reshape_1",
+      "op_type": "Reshape",
+      "mean_ms": 0.003533,
+      "total_ms": 0.106,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0028
+    },
+    {
+      "name": "/layers.7/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003533,
+      "total_ms": 0.106,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0028
+    },
+    {
+      "name": "/layers.5/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.003467,
+      "total_ms": 0.104,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0027
+    },
+    {
+      "name": "/layers.7/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.003433,
+      "total_ms": 0.103,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0027
+    },
+    {
+      "name": "/layers.8/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.003433,
+      "total_ms": 0.103,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0027
+    },
+    {
+      "name": "/layers.9/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003333,
+      "total_ms": 0.1,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0026
+    },
+    {
+      "name": "/layers.11/Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.003333,
+      "total_ms": 0.1,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0026
+    },
+    {
+      "name": "/layers.6/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003267,
+      "total_ms": 0.098,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0025
+    },
+    {
+      "name": "/layers.10/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003267,
+      "total_ms": 0.098,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0025
+    },
+    {
+      "name": "/layers.11/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003267,
+      "total_ms": 0.098,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0025
+    },
+    {
+      "name": "/layers.5/Reshape_2",
+      "op_type": "Reshape",
+      "mean_ms": 0.003233,
+      "total_ms": 0.097,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0025
+    }
+  ],
+  "op_types": [
+    {
+      "name": "Gemm",
+      "op_type": "Gemm",
+      "mean_ms": 116.522067,
+      "total_ms": 3495.662,
+      "calls": 2160,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 90.7335
+    },
+    {
+      "name": "Gelu",
+      "op_type": "Gelu",
+      "mean_ms": 3.180133,
+      "total_ms": 95.404,
+      "calls": 360,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.4763
+    },
+    {
+      "name": "SkipLayerNormalization",
+      "op_type": "SkipLayerNormalization",
+      "mean_ms": 3.0084,
+      "total_ms": 90.252,
+      "calls": 720,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 2.3426
+    },
+    {
+      "name": "FusedMatMul",
+      "op_type": "FusedMatMul",
+      "mean_ms": 1.762633,
+      "total_ms": 52.879,
+      "calls": 360,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 1.3725
+    },
+    {
+      "name": "MatMul",
+      "op_type": "MatMul",
+      "mean_ms": 1.687733,
+      "total_ms": 50.632,
+      "calls": 360,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 1.3142
+    },
+    {
+      "name": "Reshape",
+      "op_type": "Reshape",
+      "mean_ms": 0.833033,
+      "total_ms": 24.991,
+      "calls": 5760,
+      "output_bytes": 1572864,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.6487
+    },
+    {
+      "name": "Softmax",
+      "op_type": "Softmax",
+      "mean_ms": 0.621533,
+      "total_ms": 18.646,
+      "calls": 360,
+      "output_bytes": 786432,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.484
+    },
+    {
+      "name": "Transpose",
+      "op_type": "Transpose",
+      "mean_ms": 0.588133,
+      "total_ms": 17.644,
+      "calls": 1440,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.458
+    },
+    {
+      "name": "LayerNormalization",
+      "op_type": "LayerNormalization",
+      "mean_ms": 0.1307,
+      "total_ms": 3.921,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.1018
+    },
+    {
+      "name": "FusedGemm",
+      "op_type": "FusedGemm",
+      "mean_ms": 0.040667,
+      "total_ms": 1.22,
+      "calls": 30,
+      "output_bytes": 3072,
+      "self_memory_bytes": 348788608,
+      "percent_of_total": 0.0317
+    },
+    {
+      "name": "Gather",
+      "op_type": "Gather",
+      "mean_ms": 0.031833,
+      "total_ms": 0.955,
+      "calls": 60,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.0248
+    },
+    {
+      "name": "Add",
+      "op_type": "Add",
+      "mean_ms": 0.015467,
+      "total_ms": 0.464,
+      "calls": 30,
+      "output_bytes": 393216,
+      "self_memory_bytes": 348785536,
+      "percent_of_total": 0.012
+    }
+  ],
+  "operators": [],
+  "iteration_latencies_ms": [
+    128.455458,
+    128.272589,
+    128.580179,
+    135.036759,
+    128.911255,
+    128.002337,
+    130.657958,
+    135.446998,
+    128.541,
+    132.205125,
+    128.666358,
+    131.847138,
+    128.357388,
+    128.463026,
+    128.322783,
+    135.405205,
+    129.773447,
+    130.827972,
+    128.684877,
+    128.639935,
+    128.002673,
+    128.646899,
+    136.475733,
+    128.655287,
+    129.188534,
+    128.954184,
+    128.765368,
+    128.938757,
+    129.658187,
+    128.180255
+  ],
+  "latency": {
+    "count": 30,
+    "mean_ms": 129.952122,
+    "median_ms": 128.725122,
+    "p95_ms": 135.446998,
+    "stddev_ms": 2.442312,
+    "min_ms": 128.002337,
+    "max_ms": 136.475733,
+    "throughput_ips": 7.695142
+  },
+  "snapshot": {
+    "procfs_available": true,
+    "window_seconds": 3.899626,
+    "cpu": {
+      "available": true,
+      "reason": null,
+      "aggregate_percent": 99.8076,
+      "per_cpu_percent": {
+        "cpu0": 99.4859,
+        "cpu1": 100.0,
+        "cpu2": 99.7436,
+        "cpu3": 100.0
+      }
+    },
+    "memory": {
+      "source": "procfs",
+      "rss_start_kb": 1431776,
+      "rss_end_kb": 1451804,
+      "rss_peak_kb": 1451804,
+      "rss_delta_kb": 20028,
+      "threads_start": 15,
+      "threads_end": 15,
+      "context_switches": {
+        "voluntary_ctxt_switches": 16,
+        "nonvoluntary_ctxt_switches": 908
+      },
+      "mem_total_kb": 16324080,
+      "mem_available_kb": 13778112
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "time_series": [
+    {
+      "t_ms": 0.693,
+      "timestamp": 1798135963.994545,
+      "rss_kb": 1431800,
+      "rss_mb": 1398.242,
+      "threads": 15,
+      "cpu_percent": 0.0,
+      "process_cpu_percent": 0.0,
+      "process_cpu_seconds": 26.66
+    },
+    {
+      "t_ms": 26.756,
+      "timestamp": 1798135964.0206068,
+      "rss_kb": 1431800,
+      "rss_mb": 1398.242,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 383.5,
+      "process_cpu_seconds": 26.76
+    },
+    {
+      "t_ms": 52.013,
+      "timestamp": 1798135964.0458636,
+      "rss_kb": 1431800,
+      "rss_mb": 1398.242,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.9,
+      "process_cpu_seconds": 26.86
+    },
+    {
+      "t_ms": 77.249,
+      "timestamp": 1798135964.0711002,
+      "rss_kb": 1431804,
+      "rss_mb": 1398.246,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.2,
+      "process_cpu_seconds": 26.96
+    },
+    {
+      "t_ms": 102.472,
+      "timestamp": 1798135964.0963228,
+      "rss_kb": 1431804,
+      "rss_mb": 1398.246,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 27.06
+    },
+    {
+      "t_ms": 127.705,
+      "timestamp": 1798135964.1215558,
+      "rss_kb": 1431808,
+      "rss_mb": 1398.25,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 435.9,
+      "process_cpu_seconds": 27.17
+    },
+    {
+      "t_ms": 152.92,
+      "timestamp": 1798135964.1467707,
+      "rss_kb": 1431808,
+      "rss_mb": 1398.25,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 27.27
+    },
+    {
+      "t_ms": 178.698,
+      "timestamp": 1798135964.172549,
+      "rss_kb": 1431808,
+      "rss_mb": 1398.25,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 387.9,
+      "process_cpu_seconds": 27.37
+    },
+    {
+      "t_ms": 203.919,
+      "timestamp": 1798135964.1977699,
+      "rss_kb": 1431808,
+      "rss_mb": 1398.25,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 27.47
+    },
+    {
+      "t_ms": 229.132,
+      "timestamp": 1798135964.2229822,
+      "rss_kb": 1431812,
+      "rss_mb": 1398.254,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 27.57
+    },
+    {
+      "t_ms": 254.353,
+      "timestamp": 1798135964.2482035,
+      "rss_kb": 1431812,
+      "rss_mb": 1398.254,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 27.67
+    },
+    {
+      "t_ms": 279.569,
+      "timestamp": 1798135964.2734194,
+      "rss_kb": 1431812,
+      "rss_mb": 1398.254,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 27.77
+    },
+    {
+      "t_ms": 304.787,
+      "timestamp": 1798135964.2986379,
+      "rss_kb": 1431816,
+      "rss_mb": 1398.258,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 27.87
+    },
+    {
+      "t_ms": 331.7,
+      "timestamp": 1798135964.3255506,
+      "rss_kb": 1431816,
+      "rss_mb": 1398.258,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 408.7,
+      "process_cpu_seconds": 27.98
+    },
+    {
+      "t_ms": 356.913,
+      "timestamp": 1798135964.3507636,
+      "rss_kb": 1431816,
+      "rss_mb": 1398.258,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 28.080000000000002
+    },
+    {
+      "t_ms": 382.137,
+      "timestamp": 1798135964.3759875,
+      "rss_kb": 1431816,
+      "rss_mb": 1398.258,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.4,
+      "process_cpu_seconds": 28.18
+    },
+    {
+      "t_ms": 407.355,
+      "timestamp": 1798135964.4012058,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 28.28
+    },
+    {
+      "t_ms": 432.575,
+      "timestamp": 1798135964.426425,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 28.38
+    },
+    {
+      "t_ms": 457.78,
+      "timestamp": 1798135964.451631,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 90.0,
+      "process_cpu_percent": 357.0,
+      "process_cpu_seconds": 28.47
+    },
+    {
+      "t_ms": 482.983,
+      "timestamp": 1798135964.4768338,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 28.57
+    },
+    {
+      "t_ms": 508.192,
+      "timestamp": 1798135964.502042,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 28.67
+    },
+    {
+      "t_ms": 533.397,
+      "timestamp": 1798135964.5272481,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 28.77
+    },
+    {
+      "t_ms": 558.606,
+      "timestamp": 1798135964.5524569,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 28.87
+    },
+    {
+      "t_ms": 583.812,
+      "timestamp": 1798135964.5776627,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 28.97
+    },
+    {
+      "t_ms": 609.012,
+      "timestamp": 1798135964.6028628,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 29.07
+    },
+    {
+      "t_ms": 634.212,
+      "timestamp": 1798135964.628062,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 29.17
+    },
+    {
+      "t_ms": 659.686,
+      "timestamp": 1798135964.6535366,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 431.8,
+      "process_cpu_seconds": 29.28
+    },
+    {
+      "t_ms": 684.893,
+      "timestamp": 1798135964.678744,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 29.38
+    },
+    {
+      "t_ms": 710.685,
+      "timestamp": 1798135964.7045355,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 387.7,
+      "process_cpu_seconds": 29.48
+    },
+    {
+      "t_ms": 735.883,
+      "timestamp": 1798135964.7297337,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.9,
+      "process_cpu_seconds": 29.580000000000002
+    },
+    {
+      "t_ms": 761.082,
+      "timestamp": 1798135964.7549324,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 29.68
+    },
+    {
+      "t_ms": 786.279,
+      "timestamp": 1798135964.7801292,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.9,
+      "process_cpu_seconds": 29.78
+    },
+    {
+      "t_ms": 811.474,
+      "timestamp": 1798135964.8053246,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.9,
+      "process_cpu_seconds": 29.88
+    },
+    {
+      "t_ms": 836.682,
+      "timestamp": 1798135964.830533,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 29.98
+    },
+    {
+      "t_ms": 862.684,
+      "timestamp": 1798135964.8565347,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 423.0,
+      "process_cpu_seconds": 30.09
+    },
+    {
+      "t_ms": 887.92,
+      "timestamp": 1798135964.881771,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.3,
+      "process_cpu_seconds": 30.19
+    },
+    {
+      "t_ms": 913.125,
+      "timestamp": 1798135964.906976,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 357.0,
+      "process_cpu_seconds": 30.28
+    },
+    {
+      "t_ms": 938.326,
+      "timestamp": 1798135964.9321764,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 30.38
+    },
+    {
+      "t_ms": 963.531,
+      "timestamp": 1798135964.957381,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 90.9091,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 30.48
+    },
+    {
+      "t_ms": 988.685,
+      "timestamp": 1798135964.9825351,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 397.5,
+      "process_cpu_seconds": 30.580000000000002
+    },
+    {
+      "t_ms": 1013.889,
+      "timestamp": 1798135965.0077395,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 30.68
+    },
+    {
+      "t_ms": 1040.703,
+      "timestamp": 1798135965.0345538,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 410.2,
+      "process_cpu_seconds": 30.79
+    },
+    {
+      "t_ms": 1065.924,
+      "timestamp": 1798135965.0597746,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 30.89
+    },
+    {
+      "t_ms": 1091.142,
+      "timestamp": 1798135965.084993,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 30.990000000000002
+    },
+    {
+      "t_ms": 1116.35,
+      "timestamp": 1798135965.1102006,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 31.09
+    },
+    {
+      "t_ms": 1141.559,
+      "timestamp": 1798135965.1354098,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 31.19
+    },
+    {
+      "t_ms": 1166.762,
+      "timestamp": 1798135965.160612,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 31.29
+    },
+    {
+      "t_ms": 1191.961,
+      "timestamp": 1798135965.1858115,
+      "rss_kb": 1431820,
+      "rss_mb": 1398.262,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 31.39
+    },
+    {
+      "t_ms": 1217.174,
+      "timestamp": 1798135965.211025,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 31.490000000000002
+    },
+    {
+      "t_ms": 1242.378,
+      "timestamp": 1798135965.2362287,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 31.59
+    },
+    {
+      "t_ms": 1267.587,
+      "timestamp": 1798135965.2614372,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 31.69
+    },
+    {
+      "t_ms": 1292.789,
+      "timestamp": 1798135965.2866402,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 31.79
+    },
+    {
+      "t_ms": 1317.99,
+      "timestamp": 1798135965.3118403,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 31.89
+    },
+    {
+      "t_ms": 1344.69,
+      "timestamp": 1798135965.3385406,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 374.5,
+      "process_cpu_seconds": 31.990000000000002
+    },
+    {
+      "t_ms": 1369.891,
+      "timestamp": 1798135965.3637419,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 32.089999999999996
+    },
+    {
+      "t_ms": 1395.096,
+      "timestamp": 1798135965.3889468,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 32.19
+    },
+    {
+      "t_ms": 1420.306,
+      "timestamp": 1798135965.414156,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 32.29
+    },
+    {
+      "t_ms": 1445.511,
+      "timestamp": 1798135965.439362,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 32.39
+    },
+    {
+      "t_ms": 1470.692,
+      "timestamp": 1798135965.4645424,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 436.8,
+      "process_cpu_seconds": 32.5
+    },
+    {
+      "t_ms": 1495.892,
+      "timestamp": 1798135965.4897423,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 32.6
+    },
+    {
+      "t_ms": 1521.094,
+      "timestamp": 1798135965.514944,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 32.699999999999996
+    },
+    {
+      "t_ms": 1546.291,
+      "timestamp": 1798135965.5401418,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 90.0,
+      "process_cpu_percent": 357.2,
+      "process_cpu_seconds": 32.79
+    },
+    {
+      "t_ms": 1571.691,
+      "timestamp": 1798135965.5655417,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 433.1,
+      "process_cpu_seconds": 32.9
+    },
+    {
+      "t_ms": 1596.893,
+      "timestamp": 1798135965.590744,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 33.0
+    },
+    {
+      "t_ms": 1622.689,
+      "timestamp": 1798135965.6165395,
+      "rss_kb": 1431824,
+      "rss_mb": 1398.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 387.7,
+      "process_cpu_seconds": 33.099999999999994
+    },
+    {
+      "t_ms": 1650.694,
+      "timestamp": 1798135965.6445444,
+      "rss_kb": 1432012,
+      "rss_mb": 1398.449,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 392.8,
+      "process_cpu_seconds": 33.209999999999994
+    },
+    {
+      "t_ms": 1675.911,
+      "timestamp": 1798135965.6697621,
+      "rss_kb": 1432288,
+      "rss_mb": 1398.719,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 33.309999999999995
+    },
+    {
+      "t_ms": 1701.112,
+      "timestamp": 1798135965.6949625,
+      "rss_kb": 1432492,
+      "rss_mb": 1398.918,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 33.41
+    },
+    {
+      "t_ms": 1726.31,
+      "timestamp": 1798135965.7201605,
+      "rss_kb": 1432660,
+      "rss_mb": 1399.082,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.9,
+      "process_cpu_seconds": 33.51
+    },
+    {
+      "t_ms": 1751.509,
+      "timestamp": 1798135965.74536,
+      "rss_kb": 1432912,
+      "rss_mb": 1399.328,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 33.61
+    },
+    {
+      "t_ms": 1776.688,
+      "timestamp": 1798135965.7705383,
+      "rss_kb": 1433124,
+      "rss_mb": 1399.535,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 397.2,
+      "process_cpu_seconds": 33.709999999999994
+    },
+    {
+      "t_ms": 1801.89,
+      "timestamp": 1798135965.7957406,
+      "rss_kb": 1433332,
+      "rss_mb": 1399.738,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 33.809999999999995
+    },
+    {
+      "t_ms": 1827.09,
+      "timestamp": 1798135965.8209407,
+      "rss_kb": 1433600,
+      "rss_mb": 1400.0,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 33.91
+    },
+    {
+      "t_ms": 1852.291,
+      "timestamp": 1798135965.8461413,
+      "rss_kb": 1433764,
+      "rss_mb": 1400.16,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 34.01
+    },
+    {
+      "t_ms": 1877.492,
+      "timestamp": 1798135965.8713422,
+      "rss_kb": 1433968,
+      "rss_mb": 1400.359,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 34.11
+    },
+    {
+      "t_ms": 1902.695,
+      "timestamp": 1798135965.8965456,
+      "rss_kb": 1434220,
+      "rss_mb": 1400.605,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 436.4,
+      "process_cpu_seconds": 34.22
+    },
+    {
+      "t_ms": 1927.906,
+      "timestamp": 1798135965.9217567,
+      "rss_kb": 1434428,
+      "rss_mb": 1400.809,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 34.32
+    },
+    {
+      "t_ms": 1953.113,
+      "timestamp": 1798135965.9469635,
+      "rss_kb": 1434676,
+      "rss_mb": 1401.051,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 34.419999999999995
+    },
+    {
+      "t_ms": 1978.315,
+      "timestamp": 1798135965.9721653,
+      "rss_kb": 1434796,
+      "rss_mb": 1401.168,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 357.1,
+      "process_cpu_seconds": 34.51
+    },
+    {
+      "t_ms": 2003.518,
+      "timestamp": 1798135965.997369,
+      "rss_kb": 1435028,
+      "rss_mb": 1401.395,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 34.61
+    },
+    {
+      "t_ms": 2029.688,
+      "timestamp": 1798135966.0235384,
+      "rss_kb": 1435244,
+      "rss_mb": 1401.605,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 420.3,
+      "process_cpu_seconds": 34.72
+    },
+    {
+      "t_ms": 2054.887,
+      "timestamp": 1798135966.0487373,
+      "rss_kb": 1435480,
+      "rss_mb": 1401.836,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 34.82
+    },
+    {
+      "t_ms": 2081.691,
+      "timestamp": 1798135966.0755415,
+      "rss_kb": 1436468,
+      "rss_mb": 1402.801,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 373.1,
+      "process_cpu_seconds": 34.919999999999995
+    },
+    {
+      "t_ms": 2106.895,
+      "timestamp": 1798135966.1007454,
+      "rss_kb": 1436476,
+      "rss_mb": 1402.809,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 35.019999999999996
+    },
+    {
+      "t_ms": 2132.113,
+      "timestamp": 1798135966.125964,
+      "rss_kb": 1436484,
+      "rss_mb": 1402.816,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 35.12
+    },
+    {
+      "t_ms": 2157.324,
+      "timestamp": 1798135966.1511745,
+      "rss_kb": 1436492,
+      "rss_mb": 1402.824,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 35.22
+    },
+    {
+      "t_ms": 2182.535,
+      "timestamp": 1798135966.1763859,
+      "rss_kb": 1436584,
+      "rss_mb": 1402.914,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 35.32
+    },
+    {
+      "t_ms": 2207.702,
+      "timestamp": 1798135966.2015526,
+      "rss_kb": 1436836,
+      "rss_mb": 1403.16,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 437.1,
+      "process_cpu_seconds": 35.43
+    },
+    {
+      "t_ms": 2232.928,
+      "timestamp": 1798135966.226778,
+      "rss_kb": 1437052,
+      "rss_mb": 1403.371,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.4,
+      "process_cpu_seconds": 35.53
+    },
+    {
+      "t_ms": 2258.188,
+      "timestamp": 1798135966.2520387,
+      "rss_kb": 1437224,
+      "rss_mb": 1403.539,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.9,
+      "process_cpu_seconds": 35.63
+    },
+    {
+      "t_ms": 2283.465,
+      "timestamp": 1798135966.2773159,
+      "rss_kb": 1437488,
+      "rss_mb": 1403.797,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.6,
+      "process_cpu_seconds": 35.730000000000004
+    },
+    {
+      "t_ms": 2308.749,
+      "timestamp": 1798135966.3025997,
+      "rss_kb": 1437716,
+      "rss_mb": 1404.02,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 435.1,
+      "process_cpu_seconds": 35.84
+    },
+    {
+      "t_ms": 2334.028,
+      "timestamp": 1798135966.327879,
+      "rss_kb": 1437928,
+      "rss_mb": 1404.227,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.6,
+      "process_cpu_seconds": 35.940000000000005
+    },
+    {
+      "t_ms": 2359.312,
+      "timestamp": 1798135966.3531625,
+      "rss_kb": 1438148,
+      "rss_mb": 1404.441,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.5,
+      "process_cpu_seconds": 36.04
+    },
+    {
+      "t_ms": 2384.584,
+      "timestamp": 1798135966.3784351,
+      "rss_kb": 1438356,
+      "rss_mb": 1404.645,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.7,
+      "process_cpu_seconds": 36.14
+    },
+    {
+      "t_ms": 2409.856,
+      "timestamp": 1798135966.4037066,
+      "rss_kb": 1438572,
+      "rss_mb": 1404.855,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.7,
+      "process_cpu_seconds": 36.24
+    },
+    {
+      "t_ms": 2435.121,
+      "timestamp": 1798135966.4289715,
+      "rss_kb": 1438824,
+      "rss_mb": 1405.102,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.8,
+      "process_cpu_seconds": 36.34
+    },
+    {
+      "t_ms": 2460.381,
+      "timestamp": 1798135966.454232,
+      "rss_kb": 1439060,
+      "rss_mb": 1405.332,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.8,
+      "process_cpu_seconds": 36.440000000000005
+    },
+    {
+      "t_ms": 2485.654,
+      "timestamp": 1798135966.479505,
+      "rss_kb": 1439268,
+      "rss_mb": 1405.535,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.7,
+      "process_cpu_seconds": 36.54
+    },
+    {
+      "t_ms": 2513.753,
+      "timestamp": 1798135966.5076034,
+      "rss_kb": 1439500,
+      "rss_mb": 1405.762,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 391.5,
+      "process_cpu_seconds": 36.65
+    },
+    {
+      "t_ms": 2539.016,
+      "timestamp": 1798135966.5328667,
+      "rss_kb": 1439716,
+      "rss_mb": 1405.973,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.8,
+      "process_cpu_seconds": 36.75
+    },
+    {
+      "t_ms": 2564.282,
+      "timestamp": 1798135966.5581334,
+      "rss_kb": 1439972,
+      "rss_mb": 1406.223,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.8,
+      "process_cpu_seconds": 36.85
+    },
+    {
+      "t_ms": 2589.537,
+      "timestamp": 1798135966.5833883,
+      "rss_kb": 1440212,
+      "rss_mb": 1406.457,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.9,
+      "process_cpu_seconds": 36.95
+    },
+    {
+      "t_ms": 2614.798,
+      "timestamp": 1798135966.6086485,
+      "rss_kb": 1440420,
+      "rss_mb": 1406.66,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 435.5,
+      "process_cpu_seconds": 37.06
+    },
+    {
+      "t_ms": 2640.059,
+      "timestamp": 1798135966.6339092,
+      "rss_kb": 1440640,
+      "rss_mb": 1406.875,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 356.3,
+      "process_cpu_seconds": 37.15
+    },
+    {
+      "t_ms": 2665.319,
+      "timestamp": 1798135966.6591702,
+      "rss_kb": 1440868,
+      "rss_mb": 1407.098,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 395.8,
+      "process_cpu_seconds": 37.25
+    },
+    {
+      "t_ms": 2690.582,
+      "timestamp": 1798135966.6844335,
+      "rss_kb": 1441092,
+      "rss_mb": 1407.316,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 435.4,
+      "process_cpu_seconds": 37.36
+    },
+    {
+      "t_ms": 2715.828,
+      "timestamp": 1798135966.7096794,
+      "rss_kb": 1441360,
+      "rss_mb": 1407.578,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.1,
+      "process_cpu_seconds": 37.46
+    },
+    {
+      "t_ms": 2741.076,
+      "timestamp": 1798135966.7349267,
+      "rss_kb": 1441568,
+      "rss_mb": 1407.781,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.1,
+      "process_cpu_seconds": 37.56
+    },
+    {
+      "t_ms": 2766.32,
+      "timestamp": 1798135966.7601712,
+      "rss_kb": 1441760,
+      "rss_mb": 1407.969,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.1,
+      "process_cpu_seconds": 37.660000000000004
+    },
+    {
+      "t_ms": 2791.567,
+      "timestamp": 1798135966.7854178,
+      "rss_kb": 1442000,
+      "rss_mb": 1408.203,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.1,
+      "process_cpu_seconds": 37.760000000000005
+    },
+    {
+      "t_ms": 2816.81,
+      "timestamp": 1798135966.8106606,
+      "rss_kb": 1442216,
+      "rss_mb": 1408.414,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.1,
+      "process_cpu_seconds": 37.86
+    },
+    {
+      "t_ms": 2842.053,
+      "timestamp": 1798135966.8359036,
+      "rss_kb": 1442468,
+      "rss_mb": 1408.66,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.2,
+      "process_cpu_seconds": 37.96
+    },
+    {
+      "t_ms": 2867.283,
+      "timestamp": 1798135966.861134,
+      "rss_kb": 1442704,
+      "rss_mb": 1408.891,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.3,
+      "process_cpu_seconds": 38.06
+    },
+    {
+      "t_ms": 2892.512,
+      "timestamp": 1798135966.886363,
+      "rss_kb": 1442872,
+      "rss_mb": 1409.055,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.4,
+      "process_cpu_seconds": 38.160000000000004
+    },
+    {
+      "t_ms": 2917.716,
+      "timestamp": 1798135966.9115665,
+      "rss_kb": 1443132,
+      "rss_mb": 1409.309,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 38.260000000000005
+    },
+    {
+      "t_ms": 2942.939,
+      "timestamp": 1798135966.9367895,
+      "rss_kb": 1443348,
+      "rss_mb": 1409.52,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 38.36
+    },
+    {
+      "t_ms": 2968.159,
+      "timestamp": 1798135966.9620101,
+      "rss_kb": 1443560,
+      "rss_mb": 1409.727,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 38.46
+    },
+    {
+      "t_ms": 2993.719,
+      "timestamp": 1798135966.9875698,
+      "rss_kb": 1443756,
+      "rss_mb": 1409.918,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 391.3,
+      "process_cpu_seconds": 38.56
+    },
+    {
+      "t_ms": 3018.942,
+      "timestamp": 1798135967.0127926,
+      "rss_kb": 1443952,
+      "rss_mb": 1410.109,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.4,
+      "process_cpu_seconds": 38.660000000000004
+    },
+    {
+      "t_ms": 3044.703,
+      "timestamp": 1798135967.0385532,
+      "rss_kb": 1444192,
+      "rss_mb": 1410.344,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 388.2,
+      "process_cpu_seconds": 38.760000000000005
+    },
+    {
+      "t_ms": 3069.913,
+      "timestamp": 1798135967.0637634,
+      "rss_kb": 1444404,
+      "rss_mb": 1410.551,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 38.86
+    },
+    {
+      "t_ms": 3095.126,
+      "timestamp": 1798135967.0889766,
+      "rss_kb": 1444640,
+      "rss_mb": 1410.781,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 38.96
+    },
+    {
+      "t_ms": 3120.336,
+      "timestamp": 1798135967.1141863,
+      "rss_kb": 1444900,
+      "rss_mb": 1411.035,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 436.4,
+      "process_cpu_seconds": 39.07
+    },
+    {
+      "t_ms": 3145.697,
+      "timestamp": 1798135967.1395476,
+      "rss_kb": 1445088,
+      "rss_mb": 1411.219,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 394.3,
+      "process_cpu_seconds": 39.17
+    },
+    {
+      "t_ms": 3171.693,
+      "timestamp": 1798135967.1655428,
+      "rss_kb": 1445300,
+      "rss_mb": 1411.426,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 384.7,
+      "process_cpu_seconds": 39.27
+    },
+    {
+      "t_ms": 3196.9,
+      "timestamp": 1798135967.1907508,
+      "rss_kb": 1445540,
+      "rss_mb": 1411.66,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 39.37
+    },
+    {
+      "t_ms": 3222.106,
+      "timestamp": 1798135967.215957,
+      "rss_kb": 1445756,
+      "rss_mb": 1411.871,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 39.47
+    },
+    {
+      "t_ms": 3247.309,
+      "timestamp": 1798135967.2411594,
+      "rss_kb": 1446036,
+      "rss_mb": 1412.145,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 39.57
+    },
+    {
+      "t_ms": 3272.517,
+      "timestamp": 1798135967.2663677,
+      "rss_kb": 1446224,
+      "rss_mb": 1412.328,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 39.67
+    },
+    {
+      "t_ms": 3297.696,
+      "timestamp": 1798135967.2915463,
+      "rss_kb": 1446396,
+      "rss_mb": 1412.496,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 436.9,
+      "process_cpu_seconds": 39.78
+    },
+    {
+      "t_ms": 3324.699,
+      "timestamp": 1798135967.3185492,
+      "rss_kb": 1446688,
+      "rss_mb": 1412.781,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 370.3,
+      "process_cpu_seconds": 39.88
+    },
+    {
+      "t_ms": 3349.908,
+      "timestamp": 1798135967.3437583,
+      "rss_kb": 1446900,
+      "rss_mb": 1412.988,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 39.98
+    },
+    {
+      "t_ms": 3375.127,
+      "timestamp": 1798135967.3689773,
+      "rss_kb": 1447144,
+      "rss_mb": 1413.227,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 40.08
+    },
+    {
+      "t_ms": 3400.346,
+      "timestamp": 1798135967.3941963,
+      "rss_kb": 1447368,
+      "rss_mb": 1413.445,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 40.18
+    },
+    {
+      "t_ms": 3425.581,
+      "timestamp": 1798135967.4194312,
+      "rss_kb": 1447544,
+      "rss_mb": 1413.617,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 435.9,
+      "process_cpu_seconds": 40.29
+    },
+    {
+      "t_ms": 3450.822,
+      "timestamp": 1798135967.4446728,
+      "rss_kb": 1447796,
+      "rss_mb": 1413.863,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.2,
+      "process_cpu_seconds": 40.39
+    },
+    {
+      "t_ms": 3476.077,
+      "timestamp": 1798135967.4699278,
+      "rss_kb": 1448036,
+      "rss_mb": 1414.098,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.0,
+      "process_cpu_seconds": 40.49
+    },
+    {
+      "t_ms": 3501.323,
+      "timestamp": 1798135967.495174,
+      "rss_kb": 1448252,
+      "rss_mb": 1414.309,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.1,
+      "process_cpu_seconds": 40.59
+    },
+    {
+      "t_ms": 3526.571,
+      "timestamp": 1798135967.5204217,
+      "rss_kb": 1448488,
+      "rss_mb": 1414.539,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.1,
+      "process_cpu_seconds": 40.69
+    },
+    {
+      "t_ms": 3551.804,
+      "timestamp": 1798135967.5456543,
+      "rss_kb": 1448680,
+      "rss_mb": 1414.727,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.2,
+      "process_cpu_seconds": 40.79
+    },
+    {
+      "t_ms": 3577.031,
+      "timestamp": 1798135967.5708811,
+      "rss_kb": 1448892,
+      "rss_mb": 1414.934,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.4,
+      "process_cpu_seconds": 40.89
+    },
+    {
+      "t_ms": 3602.263,
+      "timestamp": 1798135967.5961134,
+      "rss_kb": 1449172,
+      "rss_mb": 1415.207,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.3,
+      "process_cpu_seconds": 40.99
+    },
+    {
+      "t_ms": 3627.486,
+      "timestamp": 1798135967.621337,
+      "rss_kb": 1449396,
+      "rss_mb": 1415.426,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.4,
+      "process_cpu_seconds": 41.09
+    },
+    {
+      "t_ms": 3652.701,
+      "timestamp": 1798135967.6465516,
+      "rss_kb": 1449604,
+      "rss_mb": 1415.629,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 41.19
+    },
+    {
+      "t_ms": 3677.915,
+      "timestamp": 1798135967.671765,
+      "rss_kb": 1449824,
+      "rss_mb": 1415.844,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 41.29
+    },
+    {
+      "t_ms": 3703.126,
+      "timestamp": 1798135967.696977,
+      "rss_kb": 1450040,
+      "rss_mb": 1416.055,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 41.39
+    },
+    {
+      "t_ms": 3728.345,
+      "timestamp": 1798135967.7221954,
+      "rss_kb": 1450256,
+      "rss_mb": 1416.266,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.5,
+      "process_cpu_seconds": 41.49
+    },
+    {
+      "t_ms": 3753.558,
+      "timestamp": 1798135967.7474086,
+      "rss_kb": 1450520,
+      "rss_mb": 1416.523,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.7,
+      "process_cpu_seconds": 41.59
+    },
+    {
+      "t_ms": 3778.769,
+      "timestamp": 1798135967.7726197,
+      "rss_kb": 1450732,
+      "rss_mb": 1416.73,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.6,
+      "process_cpu_seconds": 41.69
+    },
+    {
+      "t_ms": 3803.972,
+      "timestamp": 1798135967.7978227,
+      "rss_kb": 1450912,
+      "rss_mb": 1416.906,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 41.79
+    },
+    {
+      "t_ms": 3829.176,
+      "timestamp": 1798135967.8230262,
+      "rss_kb": 1451176,
+      "rss_mb": 1417.164,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 41.89
+    },
+    {
+      "t_ms": 3854.376,
+      "timestamp": 1798135967.848227,
+      "rss_kb": 1451388,
+      "rss_mb": 1417.371,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 396.8,
+      "process_cpu_seconds": 41.99
+    },
+    {
+      "t_ms": 3879.588,
+      "timestamp": 1798135967.873439,
+      "rss_kb": 1451620,
+      "rss_mb": 1417.598,
+      "threads": 15,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 436.3,
+      "process_cpu_seconds": 42.1
+    },
+    {
+      "t_ms": 3900.74,
+      "timestamp": 1798135967.894591,
+      "rss_kb": 1451808,
+      "rss_mb": 1417.781,
+      "threads": 14,
+      "cpu_percent": 100.0,
+      "process_cpu_percent": 378.4,
+      "process_cpu_seconds": 42.18
+    }
+  ],
+  "time_series_summary": {
+    "count": 155,
+    "duration_ms": 3900.0469999999996,
+    "rss_start_mb": 1398.242,
+    "rss_peak_mb": 1417.781,
+    "rss_end_mb": 1417.781,
+    "cpu_mean_percent": 99.167,
+    "cpu_peak_percent": 100.0,
+    "cpu_p95_percent": 100.0,
+    "process_cpu_mean_percent": 397.944,
+    "process_cpu_peak_percent": 437.1
+  },
+  "perf": {
+    "available": true,
+    "reason": "",
+    "counters": {
+      "cycles": {
+        "value": 49565706096.0,
+        "unit": "",
+        "run_pct": 100.0
+      },
+      "instructions": {
+        "value": 123218724576.0,
+        "unit": "",
+        "run_pct": 100.0
+      },
+      "cache-references": {
+        "value": 37998539393.0,
+        "unit": "",
+        "run_pct": 100.0
+      },
+      "cache-misses": {
+        "value": 754127704.0,
+        "unit": "",
+        "run_pct": 100.0
+      },
+      "page-faults": {
+        "value": 5001.0,
+        "unit": "",
+        "run_pct": 100.0
+      },
+      "context-switches": {
+        "value": 2861.0,
+        "unit": "",
+        "run_pct": 100.0
+      }
+    },
+    "command": [
+      "/usr/bin/perf",
+      "stat",
+      "-x,",
+      "-D",
+      "-1",
+      "--control=fd:22,25",
+      "-o",
+      "/tmp/tensortrace-perf-ydgn_7jn",
+      "-e",
+      "cycles,instructions,cache-references,cache-misses,page-faults,context-switches",
+      "-p",
+      "2902"
+    ],
+    "returncode": -2,
+    "raw": "# started on Thu Dec 24 18:12:43 2026\n\n49565706096,,cycles,15520034996,100.00,,\n123218724576,,instructions,15520125728,100.00,,\n37998539393,,cache-references,15520272300,100.00,,\n754127704,,cache-misses,15520408048,100.00,,\n5001,,page-faults,15520516672,100.00,,\n2861,,context-switches,15520622924,100.00,,\n"
+  },
+  "system": {
+    "host": {
+      "system": "Linux",
+      "release": "7.0.0-1020-azure",
+      "machine": "aarch64",
+      "python": "3.12.16",
+      "linux": true
+    },
+    "cpu": {
+      "model": "Arm Neoverse-V3",
+      "bf16": true,
+      "logical_cores": 4,
+      "physical_cores": 4,
+      "affinity": {
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mask": "f",
+        "source": "os.sched_getaffinity"
+      },
+      "affinity_numa_nodes": [
+        "node0"
+      ]
+    },
+    "memory": {
+      "total_kb": 16324080
+    },
+    "numa": {
+      "available": true,
+      "reason": null,
+      "nodes": {
+        "node0": {
+          "node_id": 0,
+          "cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cpu_list": "0-3",
+          "meminfo": {
+            "MemTotal": 16324080,
+            "MemFree": 10335552,
+            "MemUsed": 5988528,
+            "SwapCached": 0,
+            "Active": 2258780,
+            "Inactive": 3059664,
+            "Active(anon)": 1784476,
+            "Inactive(anon)": 0,
+            "Active(file)": 474304,
+            "Inactive(file)": 3059664,
+            "Unevictable": 45692,
+            "Mlocked": 42620,
+            "Dirty": 529900,
+            "Writeback": 0,
+            "FilePages": 3590624,
+            "Mapped": 496424,
+            "AnonPages": 1750288,
+            "Shmem": 49212,
+            "KernelStack": 4176,
+            "ShadowCallStack": 1060,
+            "PageTables": 9876,
+            "SecPageTables": 0,
+            "NFS_Unstable": 0,
+            "Bounce": 0,
+            "WritebackTmp": 0,
+            "KReclaimable": 167396,
+            "Slab": 256088,
+            "SReclaimable": 167396,
+            "SUnreclaim": 88692,
+            "AnonHugePages": 491520,
+            "ShmemHugePages": 0,
+            "ShmemPmdMapped": 0,
+            "FileHugePages": 657408,
+            "FilePmdMapped": 0,
+            "GPUActive": 0,
+            "GPUReclaim": 0,
+            "HugePages_Total": 0,
+            "HugePages_Free": 0,
+            "HugePages_Surp": 0
+          },
+          "distance": [
+            10
+          ]
+        }
+      }
+    },
+    "cache": {
+      "available": true,
+      "reason": null,
+      "caches": [
+        {
+          "cpu": 0,
+          "index": 0,
+          "level": 1,
+          "type": "Data",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "0",
+          "shared_cpus": [
+            0
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 0,
+          "index": 1,
+          "level": 1,
+          "type": "Instruction",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "0",
+          "shared_cpus": [
+            0
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 0,
+          "index": 2,
+          "level": 2,
+          "type": "Unified",
+          "size_text": "3072K",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "shared_cpu_list": "0",
+          "shared_cpus": [
+            0
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 0,
+          "index": 3,
+          "level": 3,
+          "type": "Unified",
+          "size_text": "98304K",
+          "size_bytes": 100663296,
+          "line_size": 64,
+          "shared_cpu_list": "0-3",
+          "shared_cpus": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 1,
+          "index": 0,
+          "level": 1,
+          "type": "Data",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "1",
+          "shared_cpus": [
+            1
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 1,
+          "index": 1,
+          "level": 1,
+          "type": "Instruction",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "1",
+          "shared_cpus": [
+            1
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 1,
+          "index": 2,
+          "level": 2,
+          "type": "Unified",
+          "size_text": "3072K",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "shared_cpu_list": "1",
+          "shared_cpus": [
+            1
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 2,
+          "index": 0,
+          "level": 1,
+          "type": "Data",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "2",
+          "shared_cpus": [
+            2
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 2,
+          "index": 1,
+          "level": 1,
+          "type": "Instruction",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "2",
+          "shared_cpus": [
+            2
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 2,
+          "index": 2,
+          "level": 2,
+          "type": "Unified",
+          "size_text": "3072K",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "shared_cpu_list": "2",
+          "shared_cpus": [
+            2
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 3,
+          "index": 0,
+          "level": 1,
+          "type": "Data",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "3",
+          "shared_cpus": [
+            3
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 3,
+          "index": 1,
+          "level": 1,
+          "type": "Instruction",
+          "size_text": "64K",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "shared_cpu_list": "3",
+          "shared_cpus": [
+            3
+          ],
+          "missing_fields": []
+        },
+        {
+          "cpu": 3,
+          "index": 2,
+          "level": 2,
+          "type": "Unified",
+          "size_text": "3072K",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "shared_cpu_list": "3",
+          "shared_cpus": [
+            3
+          ],
+          "missing_fields": []
+        }
+      ],
+      "levels": {
+        "L1d": {
+          "level": 1,
+          "type": "Data",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "sharing": [
+            {
+              "shared_cpu_list": "0",
+              "cpus": [
+                0
+              ]
+            },
+            {
+              "shared_cpu_list": "1",
+              "cpus": [
+                1
+              ]
+            },
+            {
+              "shared_cpu_list": "2",
+              "cpus": [
+                2
+              ]
+            },
+            {
+              "shared_cpu_list": "3",
+              "cpus": [
+                3
+              ]
+            }
+          ]
+        },
+        "L1i": {
+          "level": 1,
+          "type": "Instruction",
+          "size_bytes": 65536,
+          "line_size": 64,
+          "sharing": [
+            {
+              "shared_cpu_list": "0",
+              "cpus": [
+                0
+              ]
+            },
+            {
+              "shared_cpu_list": "1",
+              "cpus": [
+                1
+              ]
+            },
+            {
+              "shared_cpu_list": "2",
+              "cpus": [
+                2
+              ]
+            },
+            {
+              "shared_cpu_list": "3",
+              "cpus": [
+                3
+              ]
+            }
+          ]
+        },
+        "L2u": {
+          "level": 2,
+          "type": "Unified",
+          "size_bytes": 3145728,
+          "line_size": 64,
+          "sharing": [
+            {
+              "shared_cpu_list": "0",
+              "cpus": [
+                0
+              ]
+            },
+            {
+              "shared_cpu_list": "1",
+              "cpus": [
+                1
+              ]
+            },
+            {
+              "shared_cpu_list": "2",
+              "cpus": [
+                2
+              ]
+            },
+            {
+              "shared_cpu_list": "3",
+              "cpus": [
+                3
+              ]
+            }
+          ]
+        },
+        "L3u": {
+          "level": 3,
+          "type": "Unified",
+          "size_bytes": 100663296,
+          "line_size": 64,
+          "sharing": [
+            {
+              "shared_cpu_list": "0-3",
+              "cpus": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "perf": {
+      "available": true,
+      "reason": ""
+    },
+    "procfs": {
+      "available": true,
+      "reason": null
+    }
+  },
+  "warnings": [],
+  "extra": {
+    "model": {
+      "parameter_count": 109480704,
+      "class": "BertBase"
+    },
+    "input_shape": [
+      1,
+      128
+    ],
+    "cache_hit": false,
+    "onnx_path": ".onnx-cache/bert-base-b1-s42.onnx",
+    "provider": "CPUExecutionProvider",
+    "graph_optimization_level": "ORT_ENABLE_ALL",
+    "thread_count": 4,
+    "model_parameters": 109480704,
+    "profiled_rows": 11670
+  }
+}

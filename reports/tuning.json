@@ -1,0 +1,478 @@
+[
+  {
+    "model": "resnet50",
+    "backend": "torch",
+    "setting": "default",
+    "median_ms": 59.162,
+    "all_medians_ms": [
+      59.162,
+      58.992,
+      59.458
+    ],
+    "peak_rss_mb": 516.879,
+    "cores_busy": 3.897,
+    "ipc": 3.057,
+    "page_faults_per_run": 231.933,
+    "context_switches_per_run": 48.933,
+    "cache_misses_per_run": 26737046.8
+  },
+  {
+    "model": "resnet50",
+    "backend": "torch",
+    "setting": "bf16",
+    "median_ms": 35.654,
+    "all_medians_ms": [
+      35.716,
+      35.533,
+      35.654
+    ],
+    "peak_rss_mb": 518.605,
+    "cores_busy": 3.944,
+    "ipc": 3.18,
+    "page_faults_per_run": 14.6,
+    "context_switches_per_run": 30.933,
+    "cache_misses_per_run": 22327444.667
+  },
+  {
+    "model": "resnet50",
+    "backend": "torch",
+    "setting": "1 thread",
+    "median_ms": 198.005,
+    "all_medians_ms": [
+      198.005,
+      198.257,
+      197.748
+    ],
+    "peak_rss_mb": 513.066,
+    "cores_busy": 1.009,
+    "ipc": 2.742,
+    "page_faults_per_run": 934.6,
+    "context_switches_per_run": 13.067,
+    "cache_misses_per_run": 14751937.867
+  },
+  {
+    "model": "resnet50",
+    "backend": "torch",
+    "setting": "1 thread, bf16",
+    "median_ms": 150.694,
+    "all_medians_ms": [
+      150.654,
+      150.778,
+      150.694
+    ],
+    "peak_rss_mb": 519.395,
+    "cores_busy": 1.007,
+    "ipc": 2.703,
+    "page_faults_per_run": 361.967,
+    "context_switches_per_run": 10.367,
+    "cache_misses_per_run": 12534526.233
+  },
+  {
+    "model": "resnet50",
+    "backend": "torch",
+    "setting": "2 threads",
+    "median_ms": 109.957,
+    "all_medians_ms": [
+      110.014,
+      109.957,
+      109.718
+    ],
+    "peak_rss_mb": 521.203,
+    "cores_busy": 1.98,
+    "ipc": 2.916,
+    "page_faults_per_run": 383.5,
+    "context_switches_per_run": 18.333,
+    "cache_misses_per_run": 26402398.833
+  },
+  {
+    "model": "resnet50",
+    "backend": "torch",
+    "setting": "8 threads",
+    "median_ms": 77.853,
+    "all_medians_ms": [
+      77.844,
+      77.853,
+      79.232
+    ],
+    "peak_rss_mb": 517.355,
+    "cores_busy": 3.162,
+    "ipc": 2.697,
+    "page_faults_per_run": 249.333,
+    "context_switches_per_run": 6008.0,
+    "cache_misses_per_run": 27975634.4
+  },
+  {
+    "model": "resnet50",
+    "backend": "torch",
+    "setting": "keep freed memory",
+    "median_ms": 58.85,
+    "all_medians_ms": [
+      58.85,
+      59.19,
+      58.719
+    ],
+    "peak_rss_mb": 516.52,
+    "cores_busy": 3.92,
+    "ipc": 3.076,
+    "page_faults_per_run": 207.8,
+    "context_switches_per_run": 46.033,
+    "cache_misses_per_run": 26654394.2
+  },
+  {
+    "model": "resnet50",
+    "backend": "torch",
+    "setting": "huge pages",
+    "median_ms": 58.587,
+    "all_medians_ms": [
+      58.587,
+      59.285,
+      58.458
+    ],
+    "peak_rss_mb": 516.891,
+    "cores_busy": 3.924,
+    "ipc": 3.046,
+    "page_faults_per_run": 232.2,
+    "context_switches_per_run": 41.067,
+    "cache_misses_per_run": 26692180.0
+  },
+  {
+    "model": "resnet50",
+    "backend": "onnx",
+    "setting": "default",
+    "median_ms": 51.577,
+    "all_medians_ms": [
+      51.577,
+      51.79,
+      51.476
+    ],
+    "peak_rss_mb": 619.438,
+    "cores_busy": 3.98,
+    "ipc": 2.743,
+    "page_faults_per_run": 36.233,
+    "context_switches_per_run": 40.5,
+    "cache_misses_per_run": 12179603.867
+  },
+  {
+    "model": "resnet50",
+    "backend": "onnx",
+    "setting": "1 thread",
+    "median_ms": 182.137,
+    "all_medians_ms": [
+      182.02,
+      182.137,
+      182.516
+    ],
+    "peak_rss_mb": 620.086,
+    "cores_busy": 1.008,
+    "ipc": 2.442,
+    "page_faults_per_run": 30.367,
+    "context_switches_per_run": 8.6,
+    "cache_misses_per_run": 9990541.833
+  },
+  {
+    "model": "resnet50",
+    "backend": "onnx",
+    "setting": "2 threads",
+    "median_ms": 94.601,
+    "all_medians_ms": [
+      94.489,
+      94.735,
+      94.601
+    ],
+    "peak_rss_mb": 628.824,
+    "cores_busy": 2.005,
+    "ipc": 2.53,
+    "page_faults_per_run": 0.233,
+    "context_switches_per_run": 4.8,
+    "cache_misses_per_run": 10955676.833
+  },
+  {
+    "model": "resnet50",
+    "backend": "onnx",
+    "setting": "8 threads",
+    "median_ms": 166.778,
+    "all_medians_ms": [
+      188.605,
+      166.778,
+      165.654
+    ],
+    "peak_rss_mb": 621.551,
+    "cores_busy": 3.986,
+    "ipc": 5.173,
+    "page_faults_per_run": 40.533,
+    "context_switches_per_run": 256.333,
+    "cache_misses_per_run": 14117018.9
+  },
+  {
+    "model": "resnet50",
+    "backend": "onnx",
+    "setting": "keep freed memory",
+    "median_ms": 51.429,
+    "all_medians_ms": [
+      51.42,
+      51.709,
+      51.429
+    ],
+    "peak_rss_mb": 623.957,
+    "cores_busy": 3.985,
+    "ipc": 2.741,
+    "page_faults_per_run": 43.6,
+    "context_switches_per_run": 40.033,
+    "cache_misses_per_run": 12060756.267
+  },
+  {
+    "model": "resnet50",
+    "backend": "onnx",
+    "setting": "huge pages",
+    "median_ms": 51.615,
+    "all_medians_ms": [
+      51.675,
+      51.428,
+      51.615
+    ],
+    "peak_rss_mb": 619.832,
+    "cores_busy": 3.984,
+    "ipc": 2.759,
+    "page_faults_per_run": 36.2,
+    "context_switches_per_run": 40.567,
+    "cache_misses_per_run": 12127916.467
+  },
+  {
+    "model": "bert-base",
+    "backend": "torch",
+    "setting": "default",
+    "median_ms": 133.08,
+    "all_medians_ms": [
+      133.35,
+      133.08,
+      132.751
+    ],
+    "peak_rss_mb": 765.055,
+    "cores_busy": 3.942,
+    "ipc": 2.894,
+    "page_faults_per_run": 166.433,
+    "context_switches_per_run": 94.6,
+    "cache_misses_per_run": 36972399.633
+  },
+  {
+    "model": "bert-base",
+    "backend": "torch",
+    "setting": "bf16",
+    "median_ms": 50.02,
+    "all_medians_ms": [
+      49.959,
+      50.157,
+      50.02
+    ],
+    "peak_rss_mb": 762.188,
+    "cores_busy": 3.937,
+    "ipc": 2.933,
+    "page_faults_per_run": 0.433,
+    "context_switches_per_run": 39.133,
+    "cache_misses_per_run": 21834272.167
+  },
+  {
+    "model": "bert-base",
+    "backend": "torch",
+    "setting": "1 thread",
+    "median_ms": 521.092,
+    "all_medians_ms": [
+      520.969,
+      521.092,
+      522.267
+    ],
+    "peak_rss_mb": 771.941,
+    "cores_busy": 1.005,
+    "ipc": 2.769,
+    "page_faults_per_run": 11309.333,
+    "context_switches_per_run": 26.567,
+    "cache_misses_per_run": 36953536.733
+  },
+  {
+    "model": "bert-base",
+    "backend": "torch",
+    "setting": "1 thread, bf16",
+    "median_ms": 176.327,
+    "all_medians_ms": [
+      176.137,
+      176.42,
+      176.327
+    ],
+    "peak_rss_mb": 768.828,
+    "cores_busy": 1.005,
+    "ipc": 2.745,
+    "page_faults_per_run": 600.633,
+    "context_switches_per_run": 10.767,
+    "cache_misses_per_run": 20806988.867
+  },
+  {
+    "model": "bert-base",
+    "backend": "torch",
+    "setting": "2 threads",
+    "median_ms": 259.221,
+    "all_medians_ms": [
+      259.08,
+      259.221,
+      259.748
+    ],
+    "peak_rss_mb": 765.285,
+    "cores_busy": 2.005,
+    "ipc": 2.831,
+    "page_faults_per_run": 2514.333,
+    "context_switches_per_run": 17.1,
+    "cache_misses_per_run": 37156420.1
+  },
+  {
+    "model": "bert-base",
+    "backend": "torch",
+    "setting": "8 threads",
+    "median_ms": 153.903,
+    "all_medians_ms": [
+      153.903,
+      152.877,
+      154.143
+    ],
+    "peak_rss_mb": 763.965,
+    "cores_busy": 3.558,
+    "ipc": 2.752,
+    "page_faults_per_run": 405.133,
+    "context_switches_per_run": 6437.867,
+    "cache_misses_per_run": 39080265.033
+  },
+  {
+    "model": "bert-base",
+    "backend": "torch",
+    "setting": "keep freed memory",
+    "median_ms": 133.137,
+    "all_medians_ms": [
+      133.137,
+      133.317,
+      132.782
+    ],
+    "peak_rss_mb": 764.375,
+    "cores_busy": 3.949,
+    "ipc": 2.913,
+    "page_faults_per_run": 150.233,
+    "context_switches_per_run": 83.367,
+    "cache_misses_per_run": 37380990.4
+  },
+  {
+    "model": "bert-base",
+    "backend": "torch",
+    "setting": "huge pages",
+    "median_ms": 133.124,
+    "all_medians_ms": [
+      133.083,
+      133.124,
+      133.534
+    ],
+    "peak_rss_mb": 791.656,
+    "cores_busy": 3.962,
+    "ipc": 2.892,
+    "page_faults_per_run": 162.733,
+    "context_switches_per_run": 87.6,
+    "cache_misses_per_run": 37359313.767
+  },
+  {
+    "model": "bert-base",
+    "backend": "onnx",
+    "setting": "default",
+    "median_ms": 129.678,
+    "all_medians_ms": [
+      128.871,
+      129.678,
+      129.924
+    ],
+    "peak_rss_mb": 1235.449,
+    "cores_busy": 3.98,
+    "ipc": 2.476,
+    "page_faults_per_run": 171.0,
+    "context_switches_per_run": 99.0,
+    "cache_misses_per_run": 31787726.933
+  },
+  {
+    "model": "bert-base",
+    "backend": "onnx",
+    "setting": "1 thread",
+    "median_ms": 492.508,
+    "all_medians_ms": [
+      491.408,
+      492.973,
+      492.508
+    ],
+    "peak_rss_mb": 1230.672,
+    "cores_busy": 1.006,
+    "ipc": 2.31,
+    "page_faults_per_run": 129.067,
+    "context_switches_per_run": 23.233,
+    "cache_misses_per_run": 29392010.333
+  },
+  {
+    "model": "bert-base",
+    "backend": "onnx",
+    "setting": "2 threads",
+    "median_ms": 249.316,
+    "all_medians_ms": [
+      248.444,
+      249.316,
+      249.887
+    ],
+    "peak_rss_mb": 1233.891,
+    "cores_busy": 2.004,
+    "ipc": 2.345,
+    "page_faults_per_run": 198.667,
+    "context_switches_per_run": 12.867,
+    "cache_misses_per_run": 39028190.533
+  },
+  {
+    "model": "bert-base",
+    "backend": "onnx",
+    "setting": "8 threads",
+    "median_ms": 410.661,
+    "all_medians_ms": [
+      388.625,
+      421.436,
+      410.661
+    ],
+    "peak_rss_mb": 1238.004,
+    "cores_busy": 3.986,
+    "ipc": 5.07,
+    "page_faults_per_run": 264.5,
+    "context_switches_per_run": 632.033,
+    "cache_misses_per_run": 30240904.133
+  },
+  {
+    "model": "bert-base",
+    "backend": "onnx",
+    "setting": "keep freed memory",
+    "median_ms": 129.586,
+    "all_medians_ms": [
+      129.4,
+      129.586,
+      129.818
+    ],
+    "peak_rss_mb": 1279.293,
+    "cores_busy": 3.985,
+    "ipc": 2.47,
+    "page_faults_per_run": 0.367,
+    "context_switches_per_run": 104.533,
+    "cache_misses_per_run": 35631788.7
+  },
+  {
+    "model": "bert-base",
+    "backend": "onnx",
+    "setting": "huge pages",
+    "median_ms": 129.93,
+    "all_medians_ms": [
+      128.745,
+      130.839,
+      129.93
+    ],
+    "peak_rss_mb": 1234.438,
+    "cores_busy": 3.982,
+    "ipc": 2.474,
+    "page_faults_per_run": 267.167,
+    "context_switches_per_run": 109.833,
+    "cache_misses_per_run": 24599374.7
+  }
+]

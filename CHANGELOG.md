@@ -2,6 +2,26 @@
 
 All notable changes to TensorTrace are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- ResNet-50 and BERT-base models, `--bf16`, and the `ENABLE_BF16` recommendation.
+- `scripts/validate.py`, `scripts/tune.py` and `scripts/bf16_accuracy.py`, run on Linux by the "Linux measurements"
+  workflow, with their results in `reports/`.
+
+### Fixed
+
+- `perf` attaches to the profiler's own process and counts only the measured iterations. Before, the model ran in a
+  child process while the samples came from the idle parent.
+- `--threads` holds for PyTorch's Arm kernels, and a run warns when it kept more cores busy than requested.
+- Mean process CPU use is taken over the whole window, not as a mean of samples.
+- Event names with suffixes and the "not supported" output of perf 7.0 are parsed; throughput counts the batch size.
+
+### Removed
+
+- The macOS reports, which had no Linux telemetry in them, and `scripts/bench_sweep.py`.
+
 ## [0.1.0] - 2026-10-19
 
 ### Added

@@ -17,10 +17,10 @@ test:
 	$(PYTHON) -m pytest -q --cov=tensortrace --cov-report=term-missing
 
 profile:
-	$(PYTHON) scripts/bench_sweep.py
+	$(PYTHON) scripts/tune.py
 
 report:
-	@for f in reports/run-*.json; do $(PYTHON) -m tensortrace.cli report "$$f"; done
+	@for f in reports/*-torch*.json reports/*-onnx.json; do $(PYTHON) -m tensortrace.cli report "$$f"; done
 
 clean:
 	find . -type d -name __pycache__ -prune -exec rm -rf {} +

@@ -174,3 +174,15 @@ def test_summarize_empty_samples() -> None:
     assert summary["count"] == 0
     assert summary["rss_peak_mb"] is None
     assert summary["cpu_mean_percent"] is None
+
+
+def test_mean_process_cpu_uses_the_whole_window() -> None:
+    """A closing sample after 1 ms that catches a 10 ms tick must not skew the mean."""
+    samples = [
+        {"t_ms": 0.0, "process_cpu_percent": 0.0, "process_cpu_seconds": 5.0},
+        {"t_ms": 500.0, "process_cpu_percent": 100.0, "process_cpu_seconds": 5.5},
+        {"t_ms": 1000.0, "process_cpu_percent": 100.0, "process_cpu_seconds": 6.0},
+        {"t_ms": 1001.0, "process_cpu_percent": 1000.0, "process_cpu_seconds": 6.01},
+    ]
+    mean = summarize_samples(samples)["process_cpu_mean_percent"]
+    assert 100 < mean < 102

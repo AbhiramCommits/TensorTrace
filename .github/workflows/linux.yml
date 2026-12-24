@@ -28,7 +28,8 @@ jobs:
           mkdir -p out
           for m in resnet50 bert-base; do
             tensortrace run --backend both --model $m --iters 30 --warmup 5 --out out
-            tensortrace run --backend both --model $m --iters 30 --warmup 5 --out out/bf16 --bf16
+            tensortrace run --model $m --iters 30 --warmup 5 --out out/bf16 --bf16
+            tensortrace compare out/run-*-torch-$m.json out/bf16/run-*-torch-$m.json > out/compare-$m-bf16.md
           done
           for f in out/run-*.json out/bf16/run-*.json; do tensortrace report "$f"; done
       - name: Validate
@@ -40,21 +41,7 @@ jobs:
           curl -sSfL https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-320.tgz | tar -xz -C /tmp
           python scripts/bf16_accuracy.py /tmp/imagenette2-320/val --out out/bf16_accuracy.json
       - name: Why PyTorch's BERT barely gets faster with more threads
-        run: |
-          for t in 1 4; do
-            ONEDNN_VERBOSE=1 tensortrace run --model bert-base --iters 5 --warmup 1 --threads $t --out /tmp/v > v$t.txt
-            grep -c onednn_verbose v$t.txt || true
-            grep "primitive,exec" v$t.txt | cut -d, -f6-8 | sort | uniq -c | sort -rn | head -8
-            python - v$t.txt <<'P'
-          import collections, sys
-          total = collections.Counter()
-          for line in open(sys.argv[1]):
-              p = line.strip().split(",")
-              if "exec" in p[:6]:
-                  total[(p[5], p[6])] += float(p[-1])
-          print(total.most_common(8))
-          P
-          done
+        run: python scripts/onednn_time.py --out out/onednn_bert.json
       - name: Raw captures for the test fixtures
         if: always()
         run: |

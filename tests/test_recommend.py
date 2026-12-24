@@ -186,6 +186,7 @@ def test_bf16_is_recommended_only_when_unused_and_worthwhile(result_factory) -> 
     assert [rec.code for rec in recommendations] == ["ENABLE_BF16"]
     assert "100.0% of layer time" in recommendations[0].evidence
     assert _codes(result_factory(system=system, config=config | {"bf16": True})) == []
+    assert _codes(result_factory(system=system, config=config, backend="onnx")) == []
     layers = result_factory().layers
     layers[0].op_type = "Embedding"
     assert _codes(result_factory(system=system, config=config, layers=layers)) == []

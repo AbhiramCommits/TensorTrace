@@ -63,14 +63,19 @@ def main() -> int:
             runs: dict[str, list[RunResult]] = {name: [] for name in SETTINGS}
             for _ in range(args.rounds):
                 for name in SETTINGS:
-                    runs[name].append(profile(model, backend, name, args.iters))
+                    if backend == "torch" or "bf16" not in name:
+                        runs[name].append(profile(model, backend, name, args.iters))
             for name, results in runs.items():
+                if not results:
+                    continue
                 row = {
                     "model": model, "backend": backend, "setting": name,
                     "median_ms": middle([r.latency["median_ms"] for r in results]),
                     "all_medians_ms": [round(r.latency["median_ms"], 3) for r in results],
                     "peak_rss_mb": middle(
                         [r.time_series_summary["rss_peak_mb"] for r in results]),
+                    "cores_busy": middle(
+                        [r.time_series_summary["process_cpu_mean_percent"] / 100 for r in results]),
                     "ipc": middle([ipc(r.perf) for r in results]),
                     "page_faults_per_run": per_run(results, "page-faults"),
                     "context_switches_per_run": per_run(results, "context-switches"),

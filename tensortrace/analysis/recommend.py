@@ -81,12 +81,13 @@ def _batch_recommendation(result: RunResult) -> Recommendation | None:
     )
 
 
-_MATRIX_OPS = {"Conv2d", "Linear", "Conv", "FusedConv", "Gemm", "MatMul", "FusedMatMul"}
+_MATRIX_OPS = {"Conv2d", "Linear"}
 
 
 def _bf16_recommendation(result: RunResult) -> Recommendation | None:
     """Recommend bfloat16 when the CPU has it and matrix work dominates."""
-    if not (result.system.get("cpu") or {}).get("bf16") or result.config.get("bf16"):
+    unused = (result.system.get("cpu") or {}).get("bf16") and not result.config.get("bf16")
+    if result.backend != "torch" or not unused:
         return None
     total = sum(layer.total_ms for layer in result.layers)
     matrix = sum(layer.total_ms for layer in result.layers if layer.op_type in _MATRIX_OPS)

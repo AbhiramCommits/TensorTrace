@@ -29,7 +29,7 @@ def _add_common_run_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--bf16",
         action="store_true",
-        help="let matrix kernels compute in bfloat16 (Arm CPUs with bf16; changes the outputs)",
+        help="let PyTorch compute in bfloat16 (Arm CPUs with bf16; changes the outputs)",
     )
     parser.add_argument("--out", type=Path, default=Path("reports"))
 
@@ -65,6 +65,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _cmd_run(args: argparse.Namespace) -> int:
     """Profile the selected backend(s), save JSON results, and print a summary."""
+    if args.bf16 and args.backend != "torch":
+        print("tensortrace run: --bf16 needs --backend torch", file=sys.stderr)
+        return 2
     base = RunConfig(
         model=args.model,
         backend="torch" if args.backend == "both" else args.backend,

@@ -15,7 +15,7 @@ DEFAULT_BACKENDS: tuple[str, ...] = ("torch", "onnx")
 class RunConfig:
     """Everything needed to reproduce a single profiling run.
 
-    ``bf16`` lets the matrix kernels of an Arm CPU round their inputs to bfloat16.
+    ``bf16`` lets PyTorch's matrix kernels round their inputs to bfloat16 on an Arm CPU.
 
     ``threads`` is the requested intra-op thread count. A value of ``0`` means
     "use every logical CPU currently available to the process"; resolve it with
@@ -43,6 +43,8 @@ class RunConfig:
             raise ValueError("warmup must be >= 0")
         if self.threads < 0:
             raise ValueError("threads must be >= 0")
+        if self.bf16 and self.backend != "torch":
+            raise ValueError("bf16 works with the torch backend only")
 
     def effective_threads(self) -> int:
         """Return the concrete thread count used for the workload."""

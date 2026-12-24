@@ -33,6 +33,8 @@ def test_validation_rejects_bad_values() -> None:
         RunConfig(warmup=-1)
     with pytest.raises(ValueError):
         RunConfig(threads=-1)
+    with pytest.raises(ValueError):
+        RunConfig(backend="onnx", bf16=True)
 
 
 def test_round_trip_serialization(tmp_path: Path) -> None:
